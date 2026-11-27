@@ -1,0 +1,352 @@
+[
+  {
+    "nome": "O Careto",
+    "localidade": "Varge, Aveleda (Bragança)",
+    "regiao": "Norte",
+    "cozinha": "Portuguesa",
+    "preco": "€€",
+    "notas": "25–30 € por pessoa · 4,6 (1174 críticas)",
+    "url": "https://www.google.com/maps/search/O%20Careto/@41.8709161,-6.6794054,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "Solar dos Amigos",
+    "localidade": "Salir de Matos, Caldas da Rainha",
+    "regiao": "Centro",
+    "cozinha": "Portuguesa",
+    "preco": "€€",
+    "notas": "20–40 € por pessoa · 4,7 (7741 críticas)",
+    "url": "https://www.google.com/maps/search/Solar%20dos%20Amigos/@39.4411267,-9.1023302,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "Adega do Albertino",
+    "localidade": "Caldas da Rainha",
+    "regiao": "Centro",
+    "cozinha": "Portuguesa",
+    "preco": "€€",
+    "notas": "20–40 € por pessoa · 4,6 (2191 críticas)\nR. Júlio Sousa 7",
+    "url": "https://www.google.com/maps/search/Adega%20do%20Albertino/@39.4015939,-9.1019187,16z",
+    "estado": "Favorito"
+  },
+  {
+    "nome": "Trindade",
+    "localidade": "Queijas, Oeiras",
+    "regiao": "Lisboa",
+    "cozinha": "Portuguesa",
+    "preco": "€€",
+    "notas": "20–25 € por pessoa · 4,4 (379 críticas)\nLargo 1.º de Dezembro 2",
+    "url": "https://www.google.com/maps/search/Trindade%20Queijas/@38.7194736,-9.2648176,16z",
+    "estado": "Favorito"
+  },
+  {
+    "nome": "Caçoila",
+    "localidade": "Oeiras",
+    "regiao": "Lisboa",
+    "cozinha": "Restaurante",
+    "preco": "€€",
+    "notas": "15–30 € por pessoa · 4,5 (1813 críticas)\nR. de Oeiras do Piauí Brasil 12",
+    "url": "https://www.google.com/maps/search/Ca%C3%A7oila/@38.6936376,-9.302263,16z",
+    "estado": "Favorito"
+  },
+  {
+    "nome": "Restaurante Viola",
+    "localidade": "Câmara de Lobos",
+    "regiao": "Madeira",
+    "cozinha": "Carne / bife",
+    "preco": "€€",
+    "notas": "20–40 € por pessoa · 4,6 (3591 críticas)\nEstr. João Gonçalves Zarco 596",
+    "url": "https://www.google.com/maps/search/Restaurante%20Viola/@32.665956,-16.97969,16z",
+    "estado": "Favorito"
+  },
+  {
+    "nome": "Varanda da Estrela",
+    "localidade": "Cortes do Meio, Covilhã",
+    "regiao": "Centro",
+    "cozinha": "Serra da Estrela / caça",
+    "preco": "€€",
+    "notas": "20–25 € por pessoa · 4,6 (3491 críticas)\nR. Nave da Areia 5",
+    "url": "https://www.google.com/maps/search/Varanda%20da%20Estrela/@40.3094351,-7.5532594,16z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "Curral do Burro",
+    "localidade": "Cabanas de Torres, Alenquer",
+    "regiao": "Centro",
+    "cozinha": "Restaurante",
+    "preco": "€€",
+    "notas": "20–40 € por pessoa · 4,6 (652 críticas)\nR. da Bica 15",
+    "url": "https://www.google.com/maps/search/Curral%20do%20Burro/@39.1702128,-9.0933809,16z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "Nha Terra",
+    "localidade": "Agualva-Cacém, Sintra",
+    "regiao": "Lisboa",
+    "cozinha": "Restaurante",
+    "preco": "€",
+    "notas": "10–15 € por pessoa · 4,1 (16 críticas)\nPraça Cidade de Omura 40A",
+    "url": "https://www.google.com/maps/search/Nha%20Terra/@38.76385,-9.3008564,16z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "A Azenha do Mar",
+    "localidade": "Azenha do Mar, Odemira",
+    "regiao": "Alentejo",
+    "cozinha": "Marisco",
+    "preco": "€€",
+    "notas": "15–35 € por pessoa · 4,4 (5425 críticas)",
+    "url": "https://www.google.com/maps/search/A%20Azenha%20do%20Mar/@37.4646133,-8.7956422,16z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "Nova Casa Dos Leitões",
+    "localidade": "Aguim, Anadia",
+    "regiao": "Centro",
+    "cozinha": "Leitão / portuguesa",
+    "preco": "€€",
+    "notas": "20–30 € por pessoa · 4,5 (8455 críticas)\nN1 118, Peneireiro",
+    "url": "https://www.google.com/maps/search/Nova%20Casa%20Dos%20Leit%C3%B5es/@40.4098654,-8.4556421,16z",
+    "estado": "Favorito"
+  },
+  {
+    "nome": "Botequim da Mouraria",
+    "localidade": "Évora",
+    "regiao": "Alentejo",
+    "cozinha": "Portuguesa",
+    "preco": "€€€",
+    "notas": "30–50 € por pessoa · 4,8 (625 críticas)\nR. da Mouraria 16A",
+    "url": "https://www.google.com/maps/search/Botequim%20da%20Mouraria/@38.5735354,-7.9097135,16z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "Guarda-Rios",
+    "localidade": "Loriga, Seia",
+    "regiao": "Centro",
+    "cozinha": "Restaurante",
+    "preco": "€€",
+    "notas": "25–30 € por pessoa · 4,5 (886 críticas)\nRua 1 de Maio",
+    "url": "https://www.google.com/maps/search/Guarda-Rios%20Loriga/@40.2931999,-7.7535213,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "A Confraria",
+    "localidade": "Castelo de Vide",
+    "regiao": "Alentejo",
+    "cozinha": "Portuguesa",
+    "preco": "€€",
+    "notas": "20–35 € por pessoa · 4,4 (763 críticas)\nR. de Santa Maria de Baixo 10",
+    "url": "https://www.google.com/maps/search/A%20Confraria%20Castelo%20de%20Vide/@39.416241,-7.4562141,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "Atelier AK",
+    "localidade": "Lisboa (Santa Marta)",
+    "regiao": "Lisboa",
+    "cozinha": "Café / brunch",
+    "preco": "€",
+    "notas": "10–15 € por pessoa · 4,7 (31 críticas)\nR. de Santa Marta 19B",
+    "url": "https://www.google.com/maps/search/Atelier%20AK%20Lisboa/@38.7219638,-9.1452098,16z",
+    "estado": "Favorito"
+  },
+  {
+    "nome": "Chão do Prado - O Restaurante",
+    "localidade": "Bucelas, Loures",
+    "regiao": "Lisboa",
+    "cozinha": "Restaurante",
+    "preco": "€€",
+    "notas": "20–40 € por pessoa · 4,5 (1257 críticas)\nR. Alm. Gago Coutinho 155",
+    "url": "https://www.google.com/maps/search/Ch%C3%A3o%20do%20Prado%20Bucelas/@38.9077636,-9.1112575,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "Rui Manel dos Ossos",
+    "localidade": "Coimbra",
+    "regiao": "Centro",
+    "cozinha": "Restaurante",
+    "preco": "€€",
+    "notas": "15–20 € por pessoa · 4,6 (318 críticas)\nBeco do Forno 20",
+    "url": "https://www.google.com/maps/search/Rui%20Manel%20dos%20Ossos/@40.20803,-8.4299382,16z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "Páteo Real",
+    "localidade": "Alter do Chão",
+    "regiao": "Alentejo",
+    "cozinha": "Portuguesa",
+    "preco": "€€",
+    "notas": "20–35 € por pessoa · 4,3 (1412 críticas)\nAv. Dr. João Pestana 37",
+    "url": "https://www.google.com/maps/search/P%C3%A1teo%20Real%20Alter%20do%20Ch%C3%A3o/@39.1981779,-7.6577783,16z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "Tombalobos",
+    "localidade": "Portalegre",
+    "regiao": "Alentejo",
+    "cozinha": "Portuguesa",
+    "preco": "€€",
+    "notas": "20–45 € por pessoa · 4,3 (675 críticas)\nR. 19 de Junho 2",
+    "url": "https://www.google.com/maps/search/Tombalobos/@39.290168,-7.4306956,16z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "FITAPRETA - a Cozinha do Paço",
+    "localidade": "Évora (Paço do Morgado de Oliveira)",
+    "regiao": "Alentejo",
+    "cozinha": "Cozinha sofisticada",
+    "preco": "€€€€",
+    "notas": "Mais de 50 € por pessoa · 4,9 (40 críticas)\nEstrada M527, km 10",
+    "url": "https://www.google.com/maps/search/FITAPRETA%20Cozinha%20do%20Pa%C3%A7o/@38.6453646,-7.9540454,16z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "Tua Madre",
+    "localidade": "Évora",
+    "regiao": "Alentejo",
+    "cozinha": "Mediterrânica",
+    "preco": "",
+    "notas": "4,6 (789 críticas)\nAlcárcova de Baixo 55",
+    "url": "https://www.google.com/maps/search/Tua%20Madre%20%C3%89vora/@38.5702546,-7.908182,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "Bonaparte Foz",
+    "localidade": "Foz, Porto",
+    "regiao": "Norte",
+    "cozinha": "Pub / petiscos",
+    "preco": "€",
+    "notas": "10–15 € por pessoa · 4,5 (2422 críticas)\nAv. do Brasil 130",
+    "url": "https://www.google.com/maps/search/Bonaparte%20Foz/@41.1537595,-8.6788809,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "O Antonio",
+    "localidade": "Matosinhos",
+    "regiao": "Norte",
+    "cozinha": "Peixe / marisco",
+    "preco": "€€€",
+    "notas": "20–50 € por pessoa · 3,5 (1674 críticas)\nR. Heróis de França 473",
+    "url": "https://www.google.com/maps/search/O%20Antonio%20Matosinhos/@41.1821022,-8.6938038,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "O Afonso",
+    "localidade": "Torrinha, Porto",
+    "regiao": "Norte",
+    "cozinha": "Francesinhas",
+    "preco": "€€",
+    "notas": "15–20 € por pessoa · 4,4 (3372 críticas)\nRua da Torrinha 219",
+    "url": "https://www.google.com/maps/search/O%20Afonso%20Porto/@41.1526364,-8.6217367,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "Molhó Bico",
+    "localidade": "Serpa",
+    "regiao": "Alentejo",
+    "cozinha": "Portuguesa",
+    "preco": "€€",
+    "notas": "20–25 € por pessoa · 4,5 (1686 críticas)\nR. Quente 1",
+    "url": "https://www.google.com/maps/search/Molh%C3%B3%20Bico%20Serpa/@37.9428964,-7.5961936,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "Casa das Enguias",
+    "localidade": "Sarilhos Grandes, Moita",
+    "regiao": "Lisboa",
+    "cozinha": "Restaurante",
+    "preco": "€€",
+    "notas": "20–35 € por pessoa · 4,3 (4196 críticas)\nAv. da República 11",
+    "url": "https://www.google.com/maps/search/Casa%20das%20Enguias/@38.6841096,-8.9527565,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "O Leonardo",
+    "localidade": "Alcácer do Sal",
+    "regiao": "Alentejo",
+    "cozinha": "Portuguesa",
+    "preco": "€€",
+    "notas": "20–25 € por pessoa · 4,1 (695 críticas)\nPça. das Flores 16",
+    "url": "https://www.google.com/maps/search/O%20Leonardo%20Alc%C3%A1cer%20do%20Sal/@38.3772827,-8.5127843,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "Restaurante São João",
+    "localidade": "Comporta, Alcácer do Sal",
+    "regiao": "Alentejo",
+    "cozinha": "Restaurante",
+    "preco": "",
+    "notas": "4,4 (1506 críticas) · encerrado temporariamente\nR. 24 de Junho 2",
+    "url": "https://www.google.com/maps/search/Restaurante%20S%C3%A3o%20Jo%C3%A3o%20Comporta/@38.3810997,-8.7866592,16z",
+    "estado": "Já fui"
+  },
+  {
+    "nome": "Sítio de Gente Feliz",
+    "localidade": "Porto Salvo, Oeiras",
+    "regiao": "Lisboa",
+    "cozinha": "Restaurante",
+    "preco": "€€",
+    "notas": "20–25 € por pessoa · 4,6 (594 críticas)\nR. Carlos Paião 23, Vila Fria",
+    "url": "https://www.google.com/maps/search/S%C3%ADtio%20de%20Gente%20Feliz/@38.7201071,-9.294006,16z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "Quitanda - Centro Náutico",
+    "localidade": "Paço de Arcos, Oeiras",
+    "regiao": "Lisboa",
+    "cozinha": "Peixe / marisco",
+    "preco": "€€€",
+    "notas": "25–50 € por pessoa · 4,2 (1856 críticas)\nCentro Náutico, Paço de Arcos",
+    "url": "https://www.google.com/maps/search/Quitanda%20Centro%20N%C3%A1utico/@38.6919382,-9.2935539,16z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "Casa do Criado",
+    "localidade": "Rua da Pala nº 62, 4845-072 Gerês",
+    "regiao": "Norte",
+    "cozinha": "",
+    "preco": "",
+    "notas": "",
+    "url": "https://www.google.com/maps/place/@41.699898,-8.126336,17z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "A Gina",
+    "localidade": "Parque Mayer, 1250-096 Lisboa",
+    "regiao": "Lisboa",
+    "cozinha": "",
+    "preco": "",
+    "notas": "",
+    "url": "https://www.google.com/maps/place/@38.718496,-9.146746,17z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "Malagueta",
+    "localidade": "Calçada Moinhos 10, Queijas",
+    "regiao": "Lisboa",
+    "cozinha": "",
+    "preco": "",
+    "notas": "",
+    "url": "https://www.google.com/maps/place/@38.719243,-9.268674,17z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "Taberna Tintos e Petiscos",
+    "localidade": "R. 25 de Abril 6, 7450-286 Vaiamonte",
+    "regiao": "Alentejo",
+    "cozinha": "",
+    "preco": "",
+    "notas": "",
+    "url": "https://www.google.com/maps/place/@39.092917,-7.511594,17z",
+    "estado": "Quero ir"
+  },
+  {
+    "nome": "O Orelhas",
+    "localidade": "R. Cesário Verde 80, 2790-492 Queijas",
+    "regiao": "Lisboa",
+    "cozinha": "",
+    "preco": "",
+    "notas": "",
+    "url": "https://www.google.com/maps/place/@38.719736,-9.255879,17z",
+    "estado": "Quero ir"
+  }
+]

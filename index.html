@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Restaurantes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#9c1a2e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<title>Restaurantes por Região</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#faf7f2; --paper-2:#ffffff; --paper-3:#f3eee5;
+    --ink:#14120f; --ink-2:#3a342d; --ink-3:#6a6058;
+    --line:#ddd5c8; --line-2:#bdb2a0;
+    --red:#9c1a2e; --red-2:#7c1424; --red-soft:#f7ecec;
+    --green:#2f5c3b; --gold:#8a6a1f;
+    --r:3px;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--sans); font-size:15px; line-height:1.5;
+    -webkit-font-smoothing:antialiased; padding-bottom:88px;
+  }
+  .mono{font-family:var(--sans)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px}
+
+  /* cabeçalho */
+  header{background:var(--paper-2);border-bottom:1px solid var(--line)}
+  .head-in{padding:30px 0 22px;text-align:center}
+  h1{
+    margin:0;font-family:var(--serif);font-weight:600;font-size:30px;
+    letter-spacing:.01em;line-height:1.15;
+  }
+  .sub{
+    margin:10px 0 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink-2);font-weight:600;
+  }
+  .head-in:after{
+    content:"";display:block;width:54px;height:0;margin:16px auto 0;
+    border-top:2px solid var(--red);
+  }
+  .langsw{position:absolute;top:18px;right:20px;display:flex;gap:0;border:1px solid var(--line-2);border-radius:2px;overflow:hidden}
+  .lang{background:transparent;border:0;color:var(--ink-2);font:inherit;font-size:11px;font-weight:700;letter-spacing:.08em;padding:6px 11px;cursor:pointer}
+  .lang+.lang{border-left:1px solid var(--line-2)}
+  .lang[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .head-in{position:relative}
+  .stats{display:flex;gap:26px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+  .stat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+  .stat b{color:var(--ink);font-weight:700;font-family:var(--serif);font-size:15px;letter-spacing:0}
+
+  /* barra */
+  .toolbar{position:sticky;top:0;z-index:30;background:rgba(250,247,242,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .toolbar-in{padding:12px 0;display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;gap:8px;align-items:center}
+  input[type=text],input[type=url],input[type=number],select,textarea{
+    background:var(--paper-2);border:1px solid var(--line-2);color:var(--ink);
+    border-radius:var(--r);padding:10px 12px;font:inherit;font-size:14px;width:100%;
+  }
+  input::placeholder,textarea::placeholder{color:#8b8177}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 2px rgba(156,26,46,.08)}
+  textarea{min-height:92px;resize:vertical}
+  select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+  .btn{
+    background:var(--paper-2);border:1px solid var(--line-2);color:var(--ink);
+    border-radius:var(--r);padding:10px 15px;font:inherit;font-size:11.5px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:6px;transition:border-color .12s,color .12s;
+  }
+  .btn:hover{border-color:var(--ink-3);color:var(--ink)}
+  .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+  .btn.primary:hover{background:var(--red-2);border-color:var(--red-2);color:#fff}
+  .btn.ghost{background:transparent;border-color:var(--line-2);color:var(--ink-2)}
+  .btn.ghost:hover{color:var(--ink);border-color:var(--line-2)}
+  .btn.danger{color:var(--red);border-color:#e3c9ce}
+  .btn.danger:hover{border-color:var(--red);color:var(--red-2)}
+  .btn.sm{padding:8px 12px;font-size:11px}
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    background:transparent;border:1px solid var(--line-2);color:var(--ink-2);
+    border-radius:999px;padding:7px 15px;font:inherit;font-size:11.5px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap;
+  }
+  .chip:hover{color:var(--ink)}
+  .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+  main{padding-top:24px}
+
+  /* regiões */
+  .region{margin-bottom:26px;border:0;background:transparent}
+  .region-head{
+    display:flex;align-items:baseline;gap:12px;width:100%;
+    background:transparent;border:0;border-bottom:1px solid var(--ink);
+    color:var(--ink);cursor:pointer;padding:0 0 8px;font:inherit;text-align:left;
+  }
+  .region-head:hover .region-name{color:var(--red)}
+  .caret{color:var(--ink-3);font-size:8px;transition:transform .15s;display:inline-block;width:9px}
+  .region[data-open=true] .caret{transform:rotate(90deg)}
+  .region-name{
+    font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:.01em;flex:1;
+  }
+  .region-count{font-size:12px;color:var(--ink-2);letter-spacing:.1em;font-weight:600}
+  .region-body{display:none;padding:0}
+  .region[data-open=true] .region-body{display:block}
+  .unclassified .region-name{color:var(--gold)}
+
+  /* fichas */
+  .card{padding:18px 0 17px;display:flex;flex-direction:column;gap:9px;border-bottom:1px solid var(--line)}
+  .card-top{display:flex;align-items:baseline;gap:14px}
+  .card-main{flex:1;min-width:0}
+  .name{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.005em;word-break:break-word;line-height:1.25}
+  .meta{font-size:13.5px;color:var(--ink-2);margin-top:4px;word-break:break-word;letter-spacing:.01em;font-weight:500}
+  .meta .dot{color:var(--ink-3);margin:0 6px}
+  .badge{
+    font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;
+    padding:5px 11px;border-radius:2px;border:1px solid;white-space:nowrap;flex-shrink:0;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .badge .bg{font-size:11px;line-height:1;opacity:.95}
+  .b-quero{color:#fdfbf7;border-color:#554d44;background:#554d44}
+  .b-fui{color:#f3f8f3;border-color:#2f5c3b;background:#2f5c3b}
+  .b-fav{color:#fdf4f5;border-color:#9c1a2e;background:#9c1a2e}
+  button.badge{cursor:pointer;font-family:inherit;line-height:1.4}
+  button.badge:hover{filter:brightness(1.22)}
+  .notes{font-family:var(--serif);font-style:italic;font-size:15.5px;color:#332e28;white-space:pre-wrap;word-break:break-word;border-left:2px solid var(--line-2);padding-left:12px;line-height:1.55}
+  .card-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:2px}
+  a.maps,a.waze{
+    text-decoration:none;border-radius:var(--r);padding:8px 13px;
+    font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+    display:inline-flex;gap:6px;align-items:center;
+  }
+  a.maps{background:var(--paper-2);border:1px solid var(--line-2);color:var(--ink)}
+  a.maps:hover{border-color:var(--ink-3);color:var(--ink)}
+  a.waze{background:var(--ink);border:1px solid var(--ink);color:var(--paper)}
+  a.waze:hover{background:var(--red);border-color:var(--red)}
+  .stars{font-size:13px;color:var(--gold);letter-spacing:2px}
+  .inline-sel{max-width:190px}
+  .inline-sel select{padding:7px 26px 7px 10px;font-size:12.5px;letter-spacing:0}
+  .card.flash{background:#fffaf0;box-shadow:inset 3px 0 0 var(--red)}
+
+  .empty{text-align:center;padding:60px 20px;color:var(--ink-3)}
+  .empty h2{font-family:var(--serif);color:var(--ink);font-size:22px;font-weight:600;margin:0 0 8px}
+  .empty p{margin:0 0 20px;font-size:14px;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.6}
+
+  .fab{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:8px}
+  .fab .btn{box-shadow:0 4px 18px rgba(27,25,23,.16)}
+
+  /* mapa */
+  .mapa{margin-bottom:30px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--paper-2)}
+  .mapa-head{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;color:var(--ink);cursor:pointer;padding:14px 16px;font:inherit;text-align:left}
+  .mapa-head:hover{background:var(--paper-3)}
+  .mapa[data-open=true] .caret{transform:rotate(90deg)}
+  .mapa-title{font-family:var(--serif);font-weight:600;font-size:16px;flex:1;letter-spacing:.02em}
+  .mapa-count{font-size:12px;color:var(--ink-2);letter-spacing:.08em;font-weight:600}
+  .mapa-body{display:none;border-top:1px solid var(--line);padding:16px 14px 14px}
+  .mapa[data-open=true] .mapa-body{display:block}
+  #mapa-svg{display:block;width:100%;height:auto}
+  .mapa-wrap{position:relative;max-width:420px;margin:0 auto}
+  .mapa-ctrl{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:5px;z-index:2}
+  .zbtn{width:31px;height:31px;border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink);border-radius:2px;font-family:var(--sans);font-size:15px;font-weight:600;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 1px 3px rgba(27,25,23,.08)}
+  .zbtn:hover{border-color:var(--ink-3)}
+  .zbtn:disabled{opacity:.35;cursor:default}
+  #mapa-svg{touch-action:none;cursor:grab;user-select:none}
+  #mapa-svg.a-arrastar{cursor:grabbing}
+  .pt-land,.inset-box,.pin{vector-effect:non-scaling-stroke}
+
+  .pt-land{fill:#eee7da;stroke:#a89c88;stroke-width:1.2;stroke-linejoin:round}
+  .ilha{stroke-width:.8}
+  .inset-box{fill:#f4efe6;stroke:#c3b8a6;stroke-width:1}
+  .inset-label{fill:#6a6058;font-size:8.5px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:.18em}
+  .pin{cursor:pointer;stroke:#fff;stroke-width:1}
+  .pin:hover{stroke:var(--ink);stroke-width:1.8}
+  .pin.quero{fill:#554d44} .pin.fui{fill:#2f5c3b} .pin.fav{fill:#9c1a2e}
+  .pin.on{stroke:var(--ink);stroke-width:2.2}
+  .pin-label{fill:var(--ink);font-family:var(--sans);font-weight:600;paint-order:stroke;stroke:#faf7f2;stroke-width:2.4px;stroke-linejoin:round;pointer-events:none;display:none}
+  .mapa-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;min-height:20px;border-top:1px solid var(--line);padding-top:10px}
+  .mapa-label{font-size:14px;color:var(--ink-2);font-family:var(--serif);font-style:italic}
+  .mapa-label b{color:var(--ink);font-weight:600;font-style:normal}
+  .leg{display:flex;gap:16px;font-size:11px;color:var(--ink-2);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .leg .q{background:#554d44} .leg .f{background:#2f5c3b} .leg .v{background:#9c1a2e}
+
+  /* modais */
+  .modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;background:rgba(27,25,23,.42);backdrop-filter:blur(2px);padding:20px;overflow-y:auto}
+  .modal[data-open=true]{display:flex}
+  .sheet{background:var(--paper-2);border:1px solid var(--line-2);border-radius:var(--r);width:100%;max-width:540px;margin:auto;overflow:hidden;box-shadow:0 20px 60px rgba(27,25,23,.2)}
+  .sheet-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .sheet-head h3{margin:0;font-family:var(--serif);font-size:19px;font-weight:600}
+  .sheet-body{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+  .sheet-foot{padding:15px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;background:var(--paper)}
+  .field label{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px;font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hint{font-size:14px;color:var(--ink-2);line-height:1.65}
+  .hint code{background:var(--paper-3);padding:1px 5px;border-radius:2px;font-size:12px;font-family:ui-monospace,monospace}
+  .hint ol{padding-left:20px;margin:8px 0}
+  .hint a{color:var(--red)}
+  .status{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);display:flex;align-items:center;gap:7px;font-weight:600}
+  .dotind{width:6px;height:6px;border-radius:50%;background:var(--line-2);flex-shrink:0}
+  .dotind.ok{background:var(--green)}
+  .dotind.warn{background:var(--gold)}
+  .toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--ink);border:1px solid var(--ink);color:var(--paper);padding:11px 18px;border-radius:var(--r);font-size:13px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 6px 24px rgba(27,25,23,.25);max-width:90vw;text-align:center}
+  .toast[data-show=true]{opacity:1}
+
+  /* só leitura */
+  body.ro .fab,
+  body.ro #empty .row{display:none}
+  body.ro .ro-hide{display:none !important}
+  .ro-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line-2);border-radius:2px;padding:3px 8px}
+
+  @media (max-width:520px){
+    .grid2{grid-template-columns:1fr}
+    h1{font-size:25px}
+    .region-name{font-size:19px}
+    .name{font-size:17.5px}
+    .wrap{padding:0 16px}
+  }
+</style>
+<style>
+/* Acrescentos para a app no telemovel. Nada aqui altera o que ja existia. */
+@supports (padding: max(0px)) {
+  body {
+    padding-left:  max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+}
+@media (display-mode: standalone) {
+  /* instalada no ecra principal: deixar espaco para a barra de estado */
+  body { padding-top: max(0px, env(safe-area-inset-top)); }
+}
+@media (max-width: 520px) {
+  /* alvos de toque com o tamanho minimo recomendado */
+  button, select, input, a.item, .chip { min-height: 44px; }
+  input, select, textarea { font-size: 16px; } /* abaixo disto o iOS da zoom */
+}
+html { -webkit-text-size-adjust: 100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head-in">
+    <div class="langsw">
+      <button class="lang" data-lang="pt" aria-pressed="true">PT</button>
+      <button class="lang" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <h1 data-i18n="title">Restaurantes por Regi&atilde;o</h1>
+    <p class="sub" data-i18n="sub">Sele&ccedil;&atilde;o pessoal &middot; Portugal</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap toolbar-in">
+    <div class="row">
+      <input type="text" id="q" data-i18n-ph="search" placeholder="Procurar nome, localidade, cozinha, notas&hellip;" autocomplete="off">
+    </div>
+    <div class="row">
+      <div class="chips" id="chips">
+        <button class="chip" data-f="todos" aria-pressed="true" data-i18n="f_todos">Todos</button>
+        <button class="chip" data-f="Quero ir" aria-pressed="false" data-i18n="f_quero">Quero ir</button>
+        <button class="chip" data-f="J&aacute; fui" aria-pressed="false" data-i18n="f_fui">J&aacute; fui</button>
+        <button class="chip" data-f="Favorito" aria-pressed="false" data-i18n="f_fav">Favoritos</button>
+        <button class="chip" data-f="sem-regiao" aria-pressed="false" data-i18n="f_sem">Sem regi&atilde;o</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="mapa" id="mapa-sec" data-open="true">
+    <button class="mapa-head" id="mapa-toggle">
+      <span class="caret">&#9654;</span>
+      <span class="mapa-title" data-i18n="map">Mapa</span>
+      <span class="mapa-count" id="mapa-count"></span>
+    </button>
+    <div class="mapa-body">
+      <div class="mapa-wrap">
+        <svg id="mapa-svg" viewBox="0 0 320 450" xmlns="http://www.w3.org/2000/svg" aria-label="Mapa"></svg>
+        <div class="mapa-ctrl">
+          <button class="zbtn" id="z-in" title="Aproximar" aria-label="Aproximar">+</button>
+          <button class="zbtn" id="z-out" title="Afastar" aria-label="Afastar">&minus;</button>
+          <button class="zbtn" id="z-reset" title="Repor" aria-label="Repor" disabled>&#8635;</button>
+        </div>
+      </div>
+      <div class="mapa-foot">
+        <div class="mapa-label" id="mapa-label"></div>
+        <div class="leg">
+          <span><i class="q"></i><span data-i18n="leg_quero">quero ir</span></span>
+          <span><i class="f"></i><span data-i18n="leg_fui">j&aacute; fui</span></span>
+          <span><i class="v"></i><span data-i18n="leg_fav">favorito</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="list"></div>
+  <div id="loading" class="empty" style="display:none">
+    <p class="sub" data-i18n="loading">A carregar&hellip;</p>
+  </div>
+  <div id="empty" class="empty" style="display:none">
+    <h2 data-i18n="empty_t">Lista vazia</h2>
+    <p data-i18n="empty_p">Adicione restaurantes &agrave; m&atilde;o, ou importe as suas listas guardadas do Google Maps atrav&eacute;s de um CSV do Google Takeout.</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn primary" data-act="add" data-i18n="add">+ Adicionar</button>
+      <button class="btn" data-act="import" data-i18n="import">Importar</button>
+    </div>
+  </div>
+  <div style="margin:26px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div class="status" id="status"><span class="dotind"></span><span id="status-tx"></span></div>
+    <button class="btn ghost sm" data-act="export" data-i18n="copycsv">Copiar tudo (CSV)</button>
+  </div>
+</main>
+
+<div class="fab">
+  <button class="btn primary" data-act="add" data-i18n="add">+ Adicionar</button>
+  <button class="btn" data-act="import" data-i18n="import">Importar</button>
+</div>
+
+<div class="modal" id="m-form">
+  <div class="sheet">
+    <div class="sheet-head"><h3 id="form-title"></h3><button class="btn ghost sm" data-close data-i18n="close">Fechar</button></div>
+    <div class="sheet-body">
+      <div class="field"><label data-i18n="l_nome">Nome *</label><input type="text" id="f-nome" autocomplete="off"></div>
+      <div class="grid2">
+        <div class="field"><label data-i18n="l_local">Localidade</label><input type="text" id="f-local" data-i18n-ph="ph_local" placeholder="ex. Comporta" autocomplete="off"></div>
+        <div class="field"><label data-i18n="l_regiao">Regi&atilde;o</label><select id="f-regiao"></select></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label data-i18n="l_cozinha">Cozinha</label><input type="text" id="f-cozinha" data-i18n-ph="ph_cozinha" placeholder="ex. marisco, tradicional" autocomplete="off"></div>
+        <div class="field"><label data-i18n="l_preco">Pre&ccedil;o</label><select id="f-preco">
+          <option value="">&mdash;</option><option>&euro;</option><option>&euro;&euro;</option><option>&euro;&euro;&euro;</option><option>&euro;&euro;&euro;&euro;</option>
+        </select></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label data-i18n="l_estado">Estado</label><select id="f-estado">
+          <option value="Quero ir">Quero ir</option><option value="J&aacute; fui">J&aacute; fui</option><option value="Favorito">Favorito</option>
+        </select></div>
+        <div class="field"><label data-i18n="l_nota">Nota (0&ndash;5)</label><select id="f-nota">
+          <option value="">&mdash;</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+        </select></div>
+      </div>
+      <div class="field"><label data-i18n="l_url">Link do Google Maps (opcional)</label><input type="url" id="f-url" data-i18n-ph="ph_url" placeholder="https://maps.app.goo.gl/&hellip;" autocomplete="off"></div>
+      <div class="field"><label data-i18n="l_notas">Notas</label><textarea id="f-notas" data-i18n-ph="ph_notas" placeholder="O que comer, quem recomendou, reservas&hellip;"></textarea></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn danger" id="form-del" style="margin-right:auto;display:none" data-i18n="delete">Apagar</button>
+      <button class="btn ghost" data-close data-i18n="cancel">Cancelar</button>
+      <button class="btn primary" id="form-save" data-i18n="save">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="m-import">
+  <div class="sheet">
+    <div class="sheet-head"><h3 data-i18n="imp_t">Importar do Google Maps</h3><button class="btn ghost sm" data-close data-i18n="close">Fechar</button></div>
+    <div class="sheet-body">
+      <div class="hint">
+        <p style="margin:0 0 6px" data-i18n="imp_1">O Google Maps n&atilde;o exporta diretamente, mas o Google Takeout exporta as suas listas guardadas em CSV:</p>
+        <ol>
+          <li data-i18n="imp_s1">Abra takeout.google.com e clique em &ldquo;Desmarcar tudo&rdquo;.</li>
+          <li data-i18n="imp_s2">Selecione apenas os dados do Maps e exporte.</li>
+          <li data-i18n="imp_s3">No ZIP, abra a pasta Saved &mdash; tem um CSV por lista.</li>
+          <li data-i18n="imp_s4">Carregue aqui o CSV, ou cole o conte&uacute;do em baixo.</li>
+        </ol>
+        <p style="margin:6px 0 0" data-i18n="imp_2">Colunas reconhecidas: Title, Note, URL (e tamb&eacute;m um CSV exportado desta p&aacute;gina).</p>
+      </div>
+      <div class="field"><label data-i18n="l_file">Ficheiro CSV</label><input type="file" id="imp-file" accept=".csv,text/csv,text/plain"></div>
+      <div class="field"><label data-i18n="l_paste">Ou colar conte&uacute;do</label><textarea id="imp-text" placeholder="Title,Note,URL"></textarea></div>
+      <div class="grid2">
+        <div class="field"><label data-i18n="l_regiao_all">Regi&atilde;o para todos</label><select id="imp-regiao"></select></div>
+        <div class="field"><label data-i18n="l_estado">Estado</label><select id="imp-estado">
+          <option value="Quero ir">Quero ir</option><option value="J&aacute; fui">J&aacute; fui</option><option value="Favorito">Favorito</option>
+        </select></div>
+      </div>
+      <div class="hint" id="imp-info" data-i18n="imp_3">Com &ldquo;detetar pela localidade&rdquo;, a regi&atilde;o &eacute; adivinhada a partir do nome e das notas; o resto fica por classificar.</div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" data-close data-i18n="cancel">Cancelar</button>
+      <button class="btn primary" id="imp-go" data-i18n="import">Importar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="m-confirm">
+  <div class="sheet" style="max-width:400px">
+    <div class="sheet-head"><h3 id="cf-title"></h3></div>
+    <div class="sheet-body"><div class="hint" id="cf-body"></div></div>
+    <div class="sheet-foot">
+      <button class="btn ghost" data-close data-i18n="cancel">Cancelar</button>
+      <button class="btn danger" id="cf-ok" data-i18n="delete">Apagar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="m-copy">
+  <div class="sheet">
+    <div class="sheet-head"><h3 data-i18n="copy_t">CSV da lista</h3><button class="btn ghost sm" data-close data-i18n="close">Fechar</button></div>
+    <div class="sheet-body">
+      <div class="hint" data-i18n="copy_p">Selecione e copie.</div>
+      <textarea id="copy-tx" style="min-height:220px" readonly></textarea>
+    </div>
+    <div class="sheet-foot"><button class="btn ghost" data-close data-i18n="close">Fechar</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+
+/* ---------- regiões e localidades ---------- */
+var REGIOES = ["Norte","Centro","Lisboa","Alentejo","Algarve","Madeira","Açores"];
+var SEM = "Por classificar";
+var ORDEM = REGIOES.concat([SEM]);
+
+var LOC = {
+Norte:["Porto","Vila Nova de Gaia","Matosinhos","Leça da Palmeira","Maia","Gondomar","Valongo","Santo Tirso","Trofa","Paredes","Penafiel","Paços de Ferreira","Lousada","Felgueiras","Amarante","Marco de Canaveses","Baião","Braga","Guimarães","Vila Nova de Famalicão","Famalicão","Barcelos","Esposende","Fafe","Vizela","Póvoa de Lanhoso","Vieira do Minho","Terras de Bouro","Amares","Vila Verde","Celorico de Basto","Cabeceiras de Basto","Mondim de Basto","Viana do Castelo","Ponte de Lima","Ponte da Barca","Arcos de Valdevez","Monção","Melgaço","Valença","Vila Nova de Cerveira","Caminha","Paredes de Coura","Bragança","Vila Real","Chaves","Mirandela","Macedo de Cavaleiros","Miranda do Douro","Vinhais","Torre de Moncorvo","Freixo de Espada à Cinta","Mogadouro","Alijó","Sabrosa","Peso da Régua","Régua","Santa Marta de Penaguião","Mesão Frio","Murça","Valpaços","Boticas","Montalegre","Ribeira de Pena","Vila Pouca de Aguiar","Lamego","Armamar","Tabuaço","São João da Pesqueira","Vila Nova de Foz Côa","Pinhão","Espinho","Santa Maria da Feira","Arouca","Vale de Cambra","Oliveira de Azeméis","São João da Madeira","Vila do Conde","Póvoa de Varzim","Gerês","Soajo","Afurada","Foz do Douro","Douro","Alto Douro","Minho","Trás-os-Montes"],
+Centro:["Aveiro","Ílhavo","Costa Nova","Barra","Vagos","Águeda","Albergaria-a-Velha","Anadia","Estarreja","Murtosa","Torreira","Oliveira do Bairro","Ovar","Furadouro","Sever do Vouga","Mealhada","Coimbra","Figueira da Foz","Buarcos","Montemor-o-Velho","Cantanhede","Praia de Mira","Mira","Penacova","Lousã","Góis","Arganil","Oliveira do Hospital","Tábua","Mortágua","Condeixa-a-Nova","Soure","Viseu","Mangualde","Nelas","Carregal do Sal","Santa Comba Dão","Tondela","São Pedro do Sul","Vouzela","Oliveira de Frades","Castro Daire","Vila Nova de Paiva","Sátão","Penalva do Castelo","Moimenta da Beira","Sernancelhe","Guarda","Covilhã","Fundão","Belmonte","Manteigas","Seia","Gouveia","Celorico da Beira","Trancoso","Pinhel","Figueira de Castelo Rodrigo","Almeida","Sabugal","Castelo Branco","Idanha-a-Nova","Monsanto","Penamacor","Vila Velha de Ródão","Proença-a-Nova","Oleiros","Sertã","Vila de Rei","Mação","Leiria","Marinha Grande","São Pedro de Moel","Pombal","Batalha","Porto de Mós","Alcobaça","São Martinho do Porto","Nazaré","Caldas da Rainha","Foz do Arelho","Óbidos","Peniche","Baleal","Bombarral","Cadaval","Torres Vedras","Santa Cruz","Lourinhã","Areia Branca","Alenquer","Azambuja","Santarém","Tomar","Torres Novas","Ourém","Fátima","Alcanena","Entroncamento","Abrantes","Constância","Sardoal","Golegã","Chamusca","Alpiarça","Almeirim","Cartaxo","Rio Maior","Salvaterra de Magos","Serra da Estrela","Aldeia do Mato","Nelas","Luso","Curia","Bairrada","Serra do Buçaco","Buçaco"],
+Lisboa:["Lisboa","Alfama","Mouraria","Graça","Chiado","Baixa","Bairro Alto","Príncipe Real","Avenidas Novas","Campo de Ourique","Alcântara","Belém","Ajuda","Lapa","Estrela","Marvila","Beato","Parque das Nações","Alvalade","Arroios","Anjos","Intendente","Cais do Sodré","Santos","Madragoa","Penha de França","Benfica","Lumiar","Olivais","Amadora","Odivelas","Loures","Santa Iria","Sacavém","Sintra","Colares","Azenhas do Mar","Praia das Maçãs","São Pedro de Sintra","Cascais","Estoril","Carcavelos","Parede","São João do Estoril","Guincho","Oeiras","Algés","Caxias","Paço de Arcos","Cruz Quebrada","Mafra","Ericeira","Malveira","Vila Franca de Xira","Alverca","Almada","Cacilhas","Costa da Caparica","Trafaria","Seixal","Amora","Sesimbra","Azóia","Setúbal","Palmela","Azeitão","Barreiro","Moita","Montijo","Alcochete","Arruda dos Vinhos","Sobral de Monte Agraço","Serra da Arrábida","Arrábida","Portinho da Arrábida","Troia","Tróia","Carvalhal"],
+Alentejo:["Évora","Beja","Portalegre","Elvas","Estremoz","Borba","Vila Viçosa","Redondo","Reguengos de Monsaraz","Monsaraz","Arraiolos","Montemor-o-Novo","Vendas Novas","Alcácer do Sal","Grândola","Comporta","Melides","Carrasqueira","Santiago do Cacém","Sines","Porto Covo","Odemira","Vila Nova de Milfontes","Zambujeira do Mar","Almograve","Serpa","Moura","Mértola","Vidigueira","Cuba","Ferreira do Alentejo","Aljustrel","Castro Verde","Almodôvar","Ourique","Alvito","Viana do Alentejo","Portel","Mourão","Alandroal","Campo Maior","Monforte","Arronches","Marvão","Castelo de Vide","Nisa","Crato","Alter do Chão","Avis","Ponte de Sor","Sousel","Fronteira","Gavião","Coruche","Mora","Benavente","Évoramonte","Terena","Monsaraz","Alqueva","Costa Vicentina","Alentejo Litoral","Vale do Guadiana"],
+Algarve:["Faro","Estói","Santa Bárbara de Nexe","Olhão","Fuseta","Moncarapacho","Tavira","Santa Luzia","Cabanas","Vila Real de Santo António","Monte Gordo","Castro Marim","Alcoutim","Loulé","Quarteira","Vilamoura","Almancil","Vale do Lobo","Quinta do Lago","Albufeira","Olhos de Água","Silves","Armação de Pêra","Lagoa","Carvoeiro","Ferragudo","Portimão","Alvor","Praia da Rocha","Lagos","Luz","Burgau","Salema","Vila do Bispo","Sagres","Carrapateira","Aljezur","Odeceixe","Arrifana","Monchique","São Brás de Alportel","Alte","Querença","Ria Formosa","Barlavento","Sotavento","Benagil","Culatra","Armona","Tavira Island"],
+Madeira:["Funchal","Câmara de Lobos","Santa Cruz","Machico","Caniçal","Santana","São Vicente","Porto Moniz","Calheta","Ponta do Sol","Ribeira Brava","Porto Santo","Caniço","Camacha","Porto da Cruz","Faial","Ponta Delgada","Prazeres","Jardim do Mar","Paul do Mar","Garajau","Curral das Freiras","Monte","Madeira"],
+Açores:["Ponta Delgada","Ribeira Grande","Vila Franca do Campo","Nordeste","Povoação","Furnas","Sete Cidades","Mosteiros","Capelas","Angra do Heroísmo","Praia da Vitória","Horta","Madalena","Lajes do Pico","São Roque do Pico","Velas","Santa Cruz da Graciosa","Vila do Porto","Lajes das Flores","Santa Cruz das Flores","Corvo","São Miguel","Terceira","Pico","Graciosa","São Jorge","Santa Maria","Açores","Flores"]
+};
+
+function norm(s){
+  return (s||"").toString().toLowerCase()
+    .normalize("NFD").replace(/[̀-ͯ]/g,"")
+    .replace(/[^a-z0-9]+/g," ").trim();
+}
+/* índice localidade -> região; nomes ambíguos (em 2+ regiões) são descartados */
+var INDEX = (function(){
+  var count = {}, map = {};
+  Object.keys(LOC).forEach(function(r){
+    LOC[r].forEach(function(n){
+      var k = norm(n);
+      if(!k) return;
+      if(!count[k]) count[k] = {};
+      count[k][r] = true;
+      map[k] = r;
+    });
+  });
+  var out = [];
+  Object.keys(map).forEach(function(k){
+    if(Object.keys(count[k]).length === 1) out.push([k, map[k]]);
+  });
+  out.sort(function(a,b){ return b[0].length - a[0].length; });
+  return out;
+})();
+
+function hasWord(hay, k){
+  if(!hay || !k || k.length < 4) return false;
+  var idx = hay.indexOf(k);
+  while(idx >= 0){
+    var okBefore = (idx === 0) || hay.charAt(idx-1) === " ";
+    var end = idx + k.length;
+    var okAfter = (end === hay.length) || hay.charAt(end) === " ";
+    if(okBefore && okAfter) return true;
+    idx = hay.indexOf(k, idx + 1);
+  }
+  return false;
+}
+function detectRegion(){
+  var hay = norm(Array.prototype.slice.call(arguments).join(" "));
+  if(!hay) return "";
+  for(var i=0;i<INDEX.length;i++){
+    if(hasWord(hay, INDEX[i][0])) return INDEX[i][1];
+  }
+  return "";
+}
+function detectLocality(){
+  var hay = norm(Array.prototype.slice.call(arguments).join(" "));
+  if(!hay) return "";
+  for(var i=0;i<INDEX.length;i++){
+    var k = INDEX[i][0];
+    if(!hasWord(hay, k)) continue;
+    var list = LOC[INDEX[i][1]];
+    for(var j=0;j<list.length;j++) if(norm(list[j]) === k) return list[j];
+  }
+  return "";
+}
+
+/* ---------- idiomas ---------- */
+var I18N = {
+pt:{
+ title:"Restaurantes por Região", sub:"Seleção pessoal · Portugal",
+ search:"Procurar nome, localidade, cozinha, notas…",
+ f_todos:"Todos", f_quero:"Quero ir", f_fui:"Já fui", f_fav:"Favoritos", f_sem:"Sem região",
+ map:"Mapa", leg_quero:"quero ir", leg_fui:"já fui", leg_fav:"favorito",
+ loading:"A carregar…", empty_t:"Lista vazia",
+ empty_p:"Adicione restaurantes à mão, ou importe as suas listas guardadas do Google Maps através de um CSV do Google Takeout.",
+ add:"+ Adicionar", import:"Importar", copycsv:"Copiar tudo (CSV)",
+ close:"Fechar", cancel:"Cancelar", save:"Guardar", "delete":"Apagar", edit:"Editar",
+ l_nome:"Nome *", l_local:"Localidade", l_regiao:"Região", l_cozinha:"Cozinha", l_preco:"Preço",
+ l_estado:"Estado", l_nota:"Nota (0–5)", l_url:"Link do Google Maps (opcional)", l_notas:"Notas",
+ l_file:"Ficheiro CSV", l_paste:"Ou colar conteúdo", l_regiao_all:"Região para todos",
+ ph_local:"ex. Comporta", ph_cozinha:"ex. marisco, tradicional",
+ ph_url:"https://maps.app.goo.gl/…", ph_notas:"O que comer, quem recomendou, reservas…",
+ imp_t:"Importar do Google Maps",
+ imp_1:"O Google Maps não exporta diretamente, mas o Google Takeout exporta as suas listas guardadas em CSV:",
+ imp_s1:"Abra takeout.google.com e clique em “Desmarcar tudo”.",
+ imp_s2:"Selecione apenas os dados do Maps e exporte.",
+ imp_s3:"No ZIP, abra a pasta Saved — tem um CSV por lista.",
+ imp_s4:"Carregue aqui o CSV, ou cole o conteúdo em baixo.",
+ imp_2:"Colunas reconhecidas: Title, Note, URL (e também um CSV exportado desta página).",
+ imp_3:"Com “detetar pela localidade”, a região é adivinhada a partir do nome e das notas; o resto fica por classificar.",
+ copy_t:"CSV da lista", copy_p:"Selecione e copie.",
+ form_new:"Novo restaurante", form_edit:"Editar restaurante",
+ st_restaurantes:"restaurantes", st_visitados:"já visitados", st_porclass:"por classificar",
+ nothing_t:"Nada encontrado", nothing_p:"Tente outra pesquisa ou outro filtro.",
+ map_hint:"Toque num ponto para ir ao restaurante.",
+ map_none:"Sem pontos para mostrar com os filtros atuais.", map_nosite:"sem local",
+ viewmap:"Ver no mapa", goto:"Ir", goto_hint:"Abrir no Waze com a navegação iniciada",
+ badge_hint:"Carregue para mudar o estado", noname:"(sem nome)",
+ t_name_missing:"Falta o nome.", t_saved:"Guardado.", t_added:"Adicionado.", t_deleted:"Apagado.",
+ del_t:"Apagar restaurante", del_a:"Apagar “", del_b:"”? Não é possível desfazer.",
+ t_fileloaded:"Ficheiro carregado — clique em Importar.", t_fileerr:"Não foi possível ler o ficheiro.",
+ t_needcsv:"Carregue um ficheiro ou cole o CSV.", t_imported_a:"Importados ", t_imported_b:" restaurantes.",
+ t_nothingnew:"Nada novo para importar.", t_csvcopied:"CSV copiado.", t_emptylist:"Lista vazia.",
+ t_readonly:"Esta página é só de leitura.", t_savefail:"Não foi possível guardar.", t_delfail:"Não foi possível apagar.",
+ s_connecting:"a ligar…", s_local:"guardado apenas neste browser", s_synced:"guardado e sincronizado",
+ s_cache:"sincronizado (em cache)", s_noaccess:"sem acesso aos dados", s_readonly:"só leitura",
+ s_snapshot:"lista pública · atualizada a 23 nov 2026",
+ sug_t:"Sugerir um restaurante",
+ sug_p:"Conhece algum que devesse estar nesta lista? Escreva aqui, carregue em copiar e envie-me por onde for mais prático.",
+ l_nome_s:"Nome do restaurante", l_porque:"Porquê / o que comer", l_quem:"Quem sugere",
+ l_url_s:"Link do Google Maps *", ph_url_s:"https://maps.app.goo.gl/…",
+ sug_help:"No Google Maps, abra o restaurante e escolha Partilhar → Copiar link. É o link que garante que vai parar ao sítio certo.",
+ sug_falta_url:"Falta o link do Google Maps.", sug_url_ma:"Esse link não parece ser do Google Maps.",
+ sug_btn:"Copiar sugestão", sug_ok:"Copiado.", sug_falta:"Falta o nome do restaurante.",
+ sug_cab:"Sugestão de restaurante",
+ auto_regiao:"Detetar pela localidade",
+ reg_sem:"Por classificar", ins_ac:"AÇORES", ins_md:"MADEIRA",
+ est_quero:"Quero ir", est_fui:"Já fui", est_fav:"Favorito"
+},
+en:{
+ title:"Restaurants by Region", sub:"A personal selection · Portugal",
+ search:"Search name, town, cuisine, notes…",
+ f_todos:"All", f_quero:"To try", f_fui:"Been", f_fav:"Favourites", f_sem:"No region",
+ map:"Map", leg_quero:"to try", leg_fui:"been", leg_fav:"favourite",
+ loading:"Loading…", empty_t:"The list is empty",
+ empty_p:"Add restaurants by hand, or import your saved Google Maps lists from a Google Takeout CSV.",
+ add:"+ Add", import:"Import", copycsv:"Copy all (CSV)",
+ close:"Close", cancel:"Cancel", save:"Save", "delete":"Delete", edit:"Edit",
+ l_nome:"Name *", l_local:"Town", l_regiao:"Region", l_cozinha:"Cuisine", l_preco:"Price",
+ l_estado:"Status", l_nota:"Rating (0–5)", l_url:"Google Maps link (optional)", l_notas:"Notes",
+ l_file:"CSV file", l_paste:"Or paste the content", l_regiao_all:"Region for all",
+ ph_local:"e.g. Comporta", ph_cozinha:"e.g. seafood, traditional",
+ ph_url:"https://maps.app.goo.gl/…", ph_notas:"What to order, who recommended it, bookings…",
+ imp_t:"Import from Google Maps",
+ imp_1:"Google Maps has no direct export, but Google Takeout exports your saved lists as CSV:",
+ imp_s1:"Open takeout.google.com and click “Deselect all”.",
+ imp_s2:"Select only the Maps data and export.",
+ imp_s3:"In the ZIP, open the Saved folder — one CSV per list.",
+ imp_s4:"Upload the CSV here, or paste its content below.",
+ imp_2:"Columns recognised: Title, Note, URL (and a CSV exported from this page).",
+ imp_3:"With “detect from the town”, the region is guessed from the name and notes; the rest stays unsorted.",
+ copy_t:"List as CSV", copy_p:"Select and copy.",
+ form_new:"New restaurant", form_edit:"Edit restaurant",
+ st_restaurantes:"restaurants", st_visitados:"visited", st_porclass:"unsorted",
+ nothing_t:"Nothing found", nothing_p:"Try another search or another filter.",
+ map_hint:"Tap a point to jump to the restaurant.",
+ map_none:"No points to show with the current filters.", map_nosite:"without location",
+ viewmap:"View on map", goto:"Go", goto_hint:"Open in Waze with navigation started",
+ badge_hint:"Click to change the status", noname:"(unnamed)",
+ t_name_missing:"The name is required.", t_saved:"Saved.", t_added:"Added.", t_deleted:"Deleted.",
+ del_t:"Delete restaurant", del_a:"Delete “", del_b:"”? This cannot be undone.",
+ t_fileloaded:"File loaded — click Import.", t_fileerr:"The file could not be read.",
+ t_needcsv:"Upload a file or paste the CSV.", t_imported_a:"Imported ", t_imported_b:" restaurants.",
+ t_nothingnew:"Nothing new to import.", t_csvcopied:"CSV copied.", t_emptylist:"The list is empty.",
+ t_readonly:"This page is read-only.", t_savefail:"It could not be saved.", t_delfail:"It could not be deleted.",
+ s_connecting:"connecting…", s_local:"saved in this browser only", s_synced:"saved and synced",
+ s_cache:"synced (cached)", s_noaccess:"no access to the data", s_readonly:"read only",
+ s_snapshot:"public list · updated 23 Nov 2026",
+ sug_t:"Suggest a restaurant",
+ sug_p:"Know one that belongs on this list? Write it here, hit copy and send it to me however suits you.",
+ l_nome_s:"Restaurant name", l_porque:"Why / what to order", l_quem:"Suggested by",
+ l_url_s:"Google Maps link *", ph_url_s:"https://maps.app.goo.gl/…",
+ sug_help:"In Google Maps, open the restaurant and choose Share → Copy link. That link is what makes sure it points at the right place.",
+ sug_falta_url:"The Google Maps link is missing.", sug_url_ma:"That link doesn't look like a Google Maps one.",
+ sug_btn:"Copy suggestion", sug_ok:"Copied.", sug_falta:"The restaurant name is missing.",
+ sug_cab:"Restaurant suggestion",
+ auto_regiao:"Detect from the town",
+ reg_sem:"Unsorted", ins_ac:"AZORES", ins_md:"MADEIRA",
+ est_quero:"To try", est_fui:"Been", est_fav:"Favourite"
+}};
+var lang = "pt";
+try{ var sv = localStorage.getItem("restaurantes_lang"); if(sv === "en" || sv === "pt") lang = sv; }catch(e){}
+function t(k){
+  var d = I18N[lang] || I18N.pt;
+  return (d[k] != null) ? d[k] : (I18N.pt[k] != null ? I18N.pt[k] : k);
+}
+function tEstado(v){
+  if(v === "Já fui") return t("est_fui");
+  if(v === "Favorito") return t("est_fav");
+  return t("est_quero");
+}
+function tRegiao(r){ return (r === SEM) ? t("reg_sem") : r; }
+function glifoEstado(v){ return v === "Já fui" ? "✓" : (v === "Favorito" ? "★" : "○"); }
+function badgeInto(node, estado){
+  var g = document.createElement("span");
+  g.className = "bg";
+  g.textContent = glifoEstado(estado);
+  node.appendChild(g);
+  node.appendChild(document.createTextNode(tEstado(estado)));
+  return node;
+}
+function applyI18n(){
+  document.documentElement.lang = (lang === "en") ? "en" : "pt-PT";
+  $$("[data-i18n]").forEach(function(n){ n.textContent = t(n.getAttribute("data-i18n")); });
+  $$("[data-i18n-ph]").forEach(function(n){ n.setAttribute("placeholder", t(n.getAttribute("data-i18n-ph"))); });
+  $$("#f-estado option, #imp-estado option").forEach(function(o){ o.textContent = tEstado(o.value); });
+  $$(".lang").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
+  fillRegiaoSelects();
+  setStatus(lastStatus[0], t(lastStatus[1]));
+  render();
+}
+function setLang(v){
+  if(v !== "pt" && v !== "en") return;
+  lang = v;
+  try{ localStorage.setItem("restaurantes_lang", v); }catch(e){}
+  applyI18n();
+}
+
+
+/* ---------- estado ---------- */
+var items = new Map();      // id -> obj
+var mode = "loading";       // loading | db | local
+var db = null;
+var closed = {};            // regiões fechadas
+var filtro = "todos";
+var query = "";
+var editId = null;
+var readOnly = false;
+var LS_KEY = "restaurantes_pt_v1";
+
+function setReadOnly(v){
+  if(readOnly === v) return;
+  readOnly = v;
+  document.body.classList.toggle("ro", v);
+  if(v){
+    $$(".modal").forEach(function(m){ m.setAttribute("data-open","false"); });
+    setStatusKey("ok", "s_readonly");
+  }
+  render();
+}
+
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+function uid(){ return "r" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function clean(o){
+  return {
+    nome: (o.nome||"").toString().slice(0,200),
+    localidade: (o.localidade||"").toString().slice(0,120),
+    regiao: ORDEM.indexOf(o.regiao) >= 0 ? o.regiao : SEM,
+    cozinha: (o.cozinha||"").toString().slice(0,120),
+    preco: ["€","€€","€€€","€€€€"].indexOf(o.preco)>=0 ? o.preco : "",
+    estado: ["Quero ir","Já fui","Favorito"].indexOf(o.estado)>=0 ? o.estado : "Quero ir",
+    nota: /^[1-5]$/.test(String(o.nota||"")) ? String(o.nota) : "",
+    notas: (o.notas||"").toString().slice(0,2000),
+    url: /^https:\/\//i.test(o.url||"") ? String(o.url).slice(0,600) : "",
+    lat: num(o.lat), lng: num(o.lng),
+    criado: typeof o.criado === "number" ? o.criado : Date.now()
+  };
+}
+function num(v){
+  var n = typeof v === "number" ? v : parseFloat(v);
+  return (isFinite(n) && n !== 0) ? n : null;
+}
+/* coordenadas: do registo, ou extraidas do link do Google Maps */
+function coordsOf(it){
+  if(it.lat != null && it.lng != null) return [it.lat, it.lng];
+  var u = it.url || "";
+  var m = u.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/)
+       || u.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/)
+       || u.match(/query=(-?\d+\.\d+)(?:%2C|,)(-?\d+\.\d+)/)
+       || u.match(/[?&]q=(-?\d+\.\d+)(?:%2C|,)(-?\d+\.\d+)/);
+  if(!m) return null;
+  var la = parseFloat(m[1]), ln = parseFloat(m[2]);
+  if(!isFinite(la) || !isFinite(ln)) return null;
+  return [la, ln];
+}
+
+function mapsHref(it){
+  if(/^https:\/\//i.test(it.url)) return it.url;
+  var q = [it.nome, it.localidade, "Portugal"].filter(Boolean).join(", ");
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+}
+function wazeHref(it){
+  var c = coordsOf(it);
+  if(c) return "https://waze.com/ul?ll=" + c[0] + "%2C" + c[1] + "&navigate=yes";
+  var q = [it.nome, it.localidade, "Portugal"].filter(Boolean).join(", ");
+  return "https://waze.com/ul?q=" + encodeURIComponent(q) + "&navigate=yes";
+}
+
+/* ---------- persistência ---------- */
+function loadLocal(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(!raw) return;
+    var arr = JSON.parse(raw);
+    if(Array.isArray(arr)) arr.forEach(function(o){ if(o && o.id) items.set(o.id, clean(o)); });
+  }catch(e){}
+}
+function saveLocal(){
+  if(mode === "db") return;
+  try{
+    var arr = [];
+    items.forEach(function(v,k){ var c = Object.assign({id:k}, v); arr.push(c); });
+    localStorage.setItem(LS_KEY, JSON.stringify(arr));
+  }catch(e){}
+}
+
+var writeQueue = Promise.resolve();
+function persist(id, obj){
+  if(readOnly) return Promise.resolve();
+  items.set(id, obj);
+  render();
+  if(mode === "db" && db){
+    writeQueue = writeQueue.then(function(){
+      return db.collection("restaurantes").doc(id).set(obj);
+    }).catch(function(e){
+      if(e && e.code === "invalid_argument"){
+        toast(t("t_readonly"));
+        setReadOnly(true);
+      } else {
+        toast(t("t_savefail"));
+      }
+    });
+    return writeQueue;
+  }
+  saveLocal();
+  return Promise.resolve();
+}
+function remove(id){
+  if(readOnly) return Promise.resolve();
+  items.delete(id);
+  render();
+  if(mode === "db" && db){
+    writeQueue = writeQueue.then(function(){ return db.collection("restaurantes").doc(id).delete(); })
+      .catch(function(){ toast(t("t_delfail")); });
+    return writeQueue;
+  }
+  saveLocal();
+  return Promise.resolve();
+}
+
+/* ---------- render ---------- */
+function matches(it){
+  if(filtro === "sem-regiao" && it.regiao !== SEM) return false;
+  if(filtro !== "todos" && filtro !== "sem-regiao" && it.estado !== filtro) return false;
+  if(query){
+    var hay = norm([it.nome,it.localidade,it.cozinha,it.notas,it.regiao].join(" "));
+    var terms = query.split(" ").filter(Boolean);
+    for(var i=0;i<terms.length;i++) if(hay.indexOf(terms[i]) < 0) return false;
+  }
+  return true;
+}
+
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text != null) n.textContent = text;
+  return n;
+}
+
+function regionSelect(value, onChange, small){
+  var wrap = el("div", small ? "inline-sel" : "");
+  var s = document.createElement("select");
+  ORDEM.forEach(function(r){
+    var o = document.createElement("option");
+    o.value = r; o.textContent = tRegiao(r);
+    if(r === value) o.selected = true;
+    s.appendChild(o);
+  });
+  if(onChange) s.addEventListener("change", function(){ onChange(s.value); });
+  wrap.appendChild(s);
+  return wrap;
+}
+
+function card(id, it){
+  var c = el("div","card");
+  var top = el("div","card-top");
+  var main = el("div","card-main");
+  main.appendChild(el("div","name", it.nome || t("noname")));
+
+  var metaBits = [];
+  if(it.localidade) metaBits.push(it.localidade);
+  if(it.cozinha) metaBits.push(it.cozinha);
+  if(it.preco) metaBits.push(it.preco);
+  if(metaBits.length){
+    var meta = el("div","meta");
+    metaBits.forEach(function(b,i){
+      if(i) meta.appendChild(el("span","dot","·"));
+      meta.appendChild(document.createTextNode(b));
+    });
+    main.appendChild(meta);
+  }
+  top.appendChild(main);
+
+  var cls = it.estado === "Já fui" ? "b-fui" : (it.estado === "Favorito" ? "b-fav" : "b-quero");
+  if(readOnly){
+    top.appendChild(badgeInto(el("span","badge "+cls), it.estado));
+    c.setAttribute("data-id", id);
+    c.appendChild(top);
+  } else {
+  var bt = badgeInto(el("button","badge "+cls), it.estado);
+  bt.title = t("badge_hint");
+  bt.addEventListener("click", function(ev){
+    ev.stopPropagation();
+    var cur = items.get(id); if(!cur) return;
+    var seq = ["Quero ir","Já fui","Favorito"];
+    var i = seq.indexOf(cur.estado);
+    var prox = seq[(i + 1) % seq.length];
+    persist(id, Object.assign({}, cur, {estado: prox}));
+  });
+  top.appendChild(bt);
+  c.setAttribute("data-id", id);
+  c.appendChild(top);
+  }
+
+  if(it.nota){
+    var st = el("div","stars");
+    st.textContent = "★".repeat(Number(it.nota)) + "☆".repeat(5-Number(it.nota));
+    c.appendChild(st);
+  }
+  if(it.notas) c.appendChild(el("div","notes", it.notas));
+
+  var acts = el("div","card-actions");
+  var a = document.createElement("a");
+  a.className = "maps"; a.href = mapsHref(it); a.target = "_blank"; a.rel = "noopener";
+  a.textContent = t("viewmap");
+  acts.appendChild(a);
+
+  var w = document.createElement("a");
+  w.className = "waze"; w.href = wazeHref(it); w.target = "_blank"; w.rel = "noopener";
+  w.textContent = t("goto");
+  w.title = t("goto_hint");
+  acts.appendChild(w);
+
+  if(!readOnly){
+    var ed = el("button","btn sm",t("edit"));
+    ed.addEventListener("click", function(){ openForm(id); });
+    acts.appendChild(ed);
+  }
+
+  if(!readOnly && it.regiao === SEM){
+    acts.appendChild(regionSelect(it.regiao, function(v){
+      var cur = items.get(id); if(!cur) return;
+      var upd = Object.assign({}, cur, {regiao:v});
+      if(!upd.localidade){
+        var l = detectLocality(cur.nome, cur.notas);
+        if(l) upd.localidade = l;
+      }
+      persist(id, upd);
+    }, true));
+  }
+  c.appendChild(acts);
+  return c;
+}
+
+function render(){
+  var list = $("#list");
+  list.textContent = "";
+  $("#loading").style.display = mode === "loading" ? "block" : "none";
+
+  var groups = {};
+  ORDEM.forEach(function(r){ groups[r] = []; });
+  var total = 0, visiveis = 0, porClass = 0, fui = 0, vis = [];
+  items.forEach(function(it,id){
+    total++;
+    if(it.regiao === SEM) porClass++;
+    if(it.estado === "Já fui") fui++;
+    if(matches(it)){ visiveis++; vis.push([id,it]); (groups[it.regiao] || groups[SEM]).push([id,it]); }
+  });
+  renderMapa(vis);
+
+  var stats = $("#stats");
+  stats.textContent = "";
+  function stat(label, val){
+    var d = el("div","stat");
+    d.appendChild(el("b", null, String(val)));
+    d.appendChild(document.createTextNode(" " + label));
+    return d;
+  }
+  stats.appendChild(stat(t("st_restaurantes"), total));
+  stats.appendChild(stat(t("st_visitados"), fui));
+
+  $("#empty").style.display = (mode !== "loading" && total === 0) ? "block" : "none";
+
+  var ordered = ORDEM.slice();
+  ordered.sort(function(a,b){
+    if(a === SEM) return -1; if(b === SEM) return 1;
+    return ORDEM.indexOf(a) - ORDEM.indexOf(b);
+  });
+
+  ordered.forEach(function(r){
+    var arr = groups[r];
+    if(!arr || !arr.length) return;
+    arr.sort(function(x,y){
+      var la = (x[1].localidade||"").localeCompare(y[1].localidade||"", "pt");
+      if(la) return la;
+      return (x[1].nome||"").localeCompare(y[1].nome||"", "pt");
+    });
+    var open = !closed[r];
+    var sec = el("div","region" + (r === SEM ? " unclassified" : ""));
+    sec.setAttribute("data-open", open ? "true" : "false");
+    var head = el("button","region-head");
+    head.appendChild(el("span","caret","▶"));
+    head.appendChild(el("span","region-name", tRegiao(r)));
+    head.appendChild(el("span","region-count", String(arr.length)));
+    head.addEventListener("click", function(){
+      closed[r] = !closed[r];
+      sec.setAttribute("data-open", closed[r] ? "false" : "true");
+    });
+    sec.appendChild(head);
+    var body = el("div","region-body");
+    arr.forEach(function(p){ body.appendChild(card(p[0], p[1])); });
+    sec.appendChild(body);
+    list.appendChild(sec);
+  });
+
+  if(mode !== "loading" && total > 0 && visiveis === 0){
+    var none = el("div","empty");
+    none.appendChild(el("h2", null, t("nothing_t")));
+    none.appendChild(el("p", null, t("nothing_p")));
+    list.appendChild(none);
+  }
+}
+
+/* ---------- mapa ---------- */
+var PT_PATH = "M165.5 282.3 L162.6 282.9 L160.8 285.2 L155.1 289.5 L154.3 291.5 L153.7 296.1 L153.9 297.6 L155.1 299.3 L154.8 300.4 L152.2 304.3 L151.0 308.3 L150.4 309.3 L151.2 310.4 L151.1 311.3 L149.6 313.2 L152.2 314.9 L158.8 323.6 L159.8 325.7 L161.6 327.3 L164.1 333.9 L165.6 335.3 L168.1 335.0 L169.6 334.3 L170.4 333.2 L174.3 332.7 L175.3 333.4 L170.5 347.5 L169.0 347.7 L164.3 346.1 L163.2 348.4 L162.1 349.6 L160.5 350.3 L158.1 349.9 L155.0 351.2 L155.2 353.5 L152.9 361.5 L151.1 364.6 L145.4 369.6 L144.3 371.3 L143.4 373.7 L142.6 378.8 L139.9 381.7 L139.8 383.4 L138.9 384.5 L139.8 387.6 L142.3 390.4 L142.7 391.9 L143.1 396.6 L144.2 399.1 L144.7 405.6 L145.3 408.2 L144.9 409.5 L145.2 411.3 L146.1 414.9 L147.0 416.0 L146.6 417.1 L144.2 415.9 L141.4 416.0 L140.0 416.6 L132.8 421.2 L120.8 430.6 L112.7 429.3 L112.1 430.3 L110.1 429.3 L111.0 431.6 L109.6 429.4 L107.3 427.5 L102.9 424.9 L98.3 423.3 L91.2 424.2 L86.7 422.5 L84.8 423.4 L82.1 423.8 L79.2 422.9 L75.9 420.9 L73.2 420.4 L69.4 420.9 L66.6 423.8 L62.8 423.8 L59.6 425.4 L57.2 425.9 L55.8 427.2 L54.6 426.7 L50.4 429.9 L48.1 428.3 L47.1 428.8 L47.9 425.4 L50.6 420.9 L52.4 416.7 L51.8 414.3 L54.4 411.6 L55.3 408.0 L54.3 405.4 L55.3 403.3 L57.1 401.3 L58.5 396.6 L59.6 390.8 L59.8 387.1 L59.4 385.1 L58.0 382.8 L57.8 381.8 L59.5 373.9 L62.1 373.2 L62.5 371.2 L58.9 371.9 L58.4 370.4 L59.7 362.0 L59.2 357.3 L58.2 355.3 L56.1 354.9 L53.6 353.2 L55.3 351.5 L58.5 344.3 L59.7 338.6 L61.1 334.2 L59.8 320.2 L58.2 317.0 L54.6 312.9 L52.3 311.0 L50.6 310.3 L51.5 309.3 L53.0 309.9 L55.3 312.0 L59.5 313.8 L59.6 314.8 L62.2 314.7 L68.4 316.4 L71.6 315.4 L68.1 314.9 L63.5 312.7 L62.9 312.0 L62.5 309.8 L63.4 307.0 L62.5 306.7 L61.9 305.7 L61.7 304.6 L62.1 303.7 L61.2 303.5 L59.9 306.1 L58.7 306.5 L58.7 307.0 L60.1 307.2 L60.7 308.4 L60.7 309.7 L60.2 310.3 L57.5 309.9 L52.9 307.8 L49.8 308.4 L47.0 311.7 L47.5 312.1 L43.9 313.6 L37.9 314.4 L34.5 315.9 L32.6 315.4 L32.5 313.9 L35.1 311.0 L35.5 304.6 L31.2 295.4 L32.3 294.8 L37.9 294.1 L40.2 295.9 L39.9 294.3 L43.7 293.1 L43.7 292.6 L45.7 290.4 L50.6 286.5 L48.8 281.6 L49.3 280.4 L47.8 280.5 L46.3 275.3 L48.9 269.6 L50.5 267.0 L52.7 265.3 L57.8 264.3 L60.1 262.5 L61.7 260.3 L57.2 263.7 L51.8 264.3 L51.0 265.0 L46.8 271.7 L43.3 278.7 L40.7 282.0 L40.3 283.4 L40.8 289.5 L39.9 291.4 L33.2 293.1 L29.1 292.7 L26.9 295.0 L21.7 292.3 L17.5 292.4 L16.2 292.0 L16.7 289.0 L15.9 285.4 L15.9 283.7 L18.5 280.4 L20.5 273.8 L20.4 268.9 L19.7 265.9 L20.6 261.9 L23.0 257.4 L25.0 252.2 L25.7 246.6 L24.8 242.6 L24.1 241.0 L21.4 237.8 L22.1 237.6 L24.9 238.4 L30.7 234.3 L32.0 234.2 L33.4 235.3 L34.1 234.6 L32.6 232.5 L35.5 228.3 L38.5 226.4 L41.3 221.3 L41.3 218.3 L42.1 216.1 L42.5 213.1 L55.2 177.0 L56.2 175.8 L56.9 176.9 L57.9 177.4 L60.4 177.5 L60.4 176.9 L58.5 175.2 L54.5 174.5 L53.5 173.8 L52.8 172.6 L52.7 170.9 L55.4 164.8 L59.6 148.6 L62.4 135.2 L63.0 134.7 L63.0 136.9 L65.1 134.1 L66.4 134.7 L66.0 132.5 L66.6 132.1 L67.5 133.0 L68.1 132.8 L69.4 130.8 L67.8 129.3 L68.0 128.4 L71.8 127.4 L73.7 125.8 L69.5 127.1 L67.7 126.5 L66.8 123.6 L69.1 120.3 L68.5 118.6 L68.0 121.0 L67.6 121.3 L67.3 120.3 L66.4 121.9 L64.8 129.6 L63.3 133.2 L62.6 134.2 L68.5 106.5 L67.9 95.2 L69.0 94.1 L69.0 93.6 L66.6 93.1 L63.4 85.8 L63.7 84.7 L63.0 81.9 L63.0 79.4 L60.5 74.1 L60.4 70.7 L61.1 68.0 L60.3 66.2 L57.6 51.5 L57.8 50.6 L63.0 49.5 L66.0 47.4 L57.6 49.7 L55.7 48.9 L54.5 46.2 L55.0 40.3 L54.6 38.0 L55.3 36.3 L59.7 32.7 L61.8 30.4 L62.6 27.4 L67.6 24.9 L68.7 22.3 L70.3 20.8 L73.7 20.5 L78.2 18.2 L87.8 16.6 L91.0 14.3 L93.7 13.7 L95.6 12.4 L96.7 14.4 L96.8 19.3 L97.6 19.9 L100.9 19.0 L103.1 20.4 L103.6 21.6 L103.4 23.0 L102.8 24.0 L98.1 27.7 L95.7 31.2 L95.0 34.1 L95.7 35.6 L98.0 36.4 L98.4 37.1 L98.3 40.3 L103.7 40.6 L106.5 39.8 L109.9 36.0 L113.0 35.7 L114.2 32.3 L115.4 31.9 L116.0 36.4 L118.0 36.4 L118.9 35.0 L125.1 34.0 L126.9 33.1 L130.7 35.0 L134.1 35.2 L133.1 37.7 L133.1 38.5 L134.1 39.0 L137.9 38.5 L138.8 37.9 L139.8 35.8 L142.7 36.9 L143.5 37.9 L144.4 40.6 L147.5 37.7 L151.9 37.4 L156.3 36.0 L158.4 34.7 L159.7 32.9 L159.5 27.8 L162.1 26.1 L163.0 25.9 L168.8 29.6 L172.5 27.6 L175.5 29.5 L177.2 29.8 L181.1 29.5 L182.6 28.6 L183.0 26.2 L184.9 26.5 L187.2 30.0 L189.1 30.5 L193.5 30.3 L195.6 29.7 L196.5 28.0 L198.0 28.6 L198.8 29.6 L199.1 30.9 L198.6 34.4 L199.1 35.0 L201.8 35.7 L201.1 37.2 L199.5 43.8 L198.5 46.0 L199.4 48.2 L199.9 51.3 L200.7 52.6 L203.1 53.0 L205.8 51.1 L211.7 52.2 L214.7 53.3 L217.6 55.1 L221.7 59.8 L217.1 65.7 L216.7 66.5 L216.9 68.2 L214.5 72.0 L214.5 72.7 L212.5 72.8 L210.9 73.8 L210.9 75.4 L209.6 75.4 L207.6 78.5 L203.6 82.1 L199.3 84.1 L194.1 84.3 L191.2 88.4 L190.4 90.3 L187.3 93.1 L187.3 95.7 L186.8 97.2 L184.3 100.8 L183.4 101.6 L181.7 101.8 L177.9 101.5 L176.6 102.1 L176.3 103.7 L175.6 104.7 L175.8 105.7 L179.2 110.2 L181.1 115.2 L183.2 116.6 L183.5 117.6 L183.3 118.7 L182.3 119.0 L182.5 122.4 L182.1 125.7 L183.5 132.2 L183.7 134.6 L181.4 139.9 L181.5 141.3 L183.4 144.0 L183.8 145.4 L181.0 151.3 L181.3 153.9 L182.8 156.3 L184.9 158.2 L183.8 160.2 L180.2 163.2 L179.7 165.6 L178.5 166.4 L174.9 166.6 L171.1 168.8 L169.3 172.4 L170.3 176.4 L171.1 177.5 L173.5 177.9 L174.8 178.8 L179.6 186.4 L178.2 189.0 L177.7 192.7 L176.7 193.8 L176.9 195.5 L176.6 198.3 L175.0 200.7 L173.0 201.6 L172.0 203.2 L172.5 205.5 L171.2 208.3 L171.4 210.2 L170.7 212.0 L160.6 213.5 L158.7 213.4 L157.3 212.6 L153.7 212.8 L150.7 213.8 L137.2 213.1 L139.8 220.1 L143.8 224.6 L145.9 225.7 L147.1 228.2 L149.3 229.6 L152.0 230.3 L152.4 231.1 L152.1 234.7 L151.3 237.0 L151.6 240.6 L156.4 246.3 L155.5 247.8 L155.4 249.5 L156.8 252.4 L161.5 254.4 L162.3 256.0 L161.5 258.4 L162.2 259.7 L164.1 260.3 L166.3 259.1 L169.6 259.4 L172.1 261.4 L172.9 262.8 L173.3 264.4 L172.9 265.8 L173.6 266.4 L173.7 267.1 L170.7 272.9 L167.9 276.0 L168.8 277.6 L168.5 280.0 L165.5 282.3 Z";
+var MAIN = {lon0:-9.5275, lon1:-6.1759, lat0:36.9568, lat1:42.1836, w:209.6, h:424.0, ox:14.0, oy:10.0};
+var INSETS = [
+  {key:"ins_ac", x:184, y:290, w:128, h:66, lon0:-31.35, lon1:-24.95, lat0:36.85, lat1:39.8, path:"M285.7 343.3 L286.0 343.5 L286.2 343.8 L286.3 344.1 L286.4 344.5 L286.2 344.7 L285.8 344.6 L285.1 344.4 L284.7 344.5 L284.5 344.5 L284.3 344.1 L284.1 343.8 L284.5 343.4 L284.9 343.3 L285.4 343.3 L285.7 343.3 ZM284.1 330.2 L284.6 330.4 L284.9 330.8 L284.9 331.4 L284.6 331.9 L284.2 332.1 L282.5 332.3 L282.0 332.5 L281.4 332.5 L280.6 332.5 L280.3 332.6 L279.7 332.3 L279.0 332.1 L277.9 332.1 L276.4 330.9 L276.0 330.3 L276.2 329.5 L277.2 329.4 L277.5 329.5 L277.9 329.9 L278.0 330.0 L278.0 330.4 L278.1 330.5 L279.8 330.7 L279.9 330.7 L280.3 330.4 L280.4 330.4 L280.9 330.7 L281.1 330.6 L282.4 330.2 L284.1 330.2 ZM248.5 321.1 L249.1 321.2 L249.3 321.3 L249.3 321.7 L249.2 321.9 L248.8 321.9 L247.8 321.7 L247.6 321.7 L247.3 321.8 L246.9 322.2 L246.7 322.1 L246.5 321.7 L246.2 321.7 L244.5 321.6 L244.2 321.7 L243.4 321.0 L243.1 320.5 L243.1 319.8 L243.5 319.5 L243.9 319.4 L244.8 319.4 L245.3 319.5 L246.5 320.2 L247.1 320.5 L247.3 320.7 L248.5 321.1 ZM242.4 318.8 L242.5 319.4 L242.0 319.7 L242.1 319.9 L242.2 319.9 L242.1 320.0 L241.6 319.9 L240.9 320.0 L240.7 319.9 L240.3 319.4 L240.1 319.2 L239.5 318.9 L239.5 318.7 L240.5 318.6 L240.6 318.5 L241.0 318.0 L242.1 318.5 L242.4 318.8 ZM251.2 318.6 L252.1 319.0 L252.5 319.2 L252.8 319.5 L252.3 319.6 L251.8 319.6 L251.2 319.3 L250.7 319.2 L250.1 318.8 L249.8 318.9 L249.6 318.8 L249.4 318.9 L249.3 318.8 L249.1 318.5 L248.9 318.4 L247.7 318.0 L247.4 317.8 L247.2 317.4 L247.1 317.4 L246.9 317.4 L246.8 317.4 L246.8 317.2 L246.6 317.1 L246.0 316.6 L246.0 316.5 L246.0 316.3 L246.2 316.4 L246.6 316.7 L247.0 316.8 L249.4 317.7 L251.2 318.6 ZM261.8 317.3 L261.4 317.5 L261.4 317.6 L261.4 317.9 L261.4 318.0 L261.0 318.2 L260.7 318.1 L259.8 318.1 L259.6 317.9 L259.4 318.1 L259.3 318.1 L259.0 317.9 L258.3 317.8 L258.1 317.7 L257.8 317.4 L257.5 317.0 L257.4 316.7 L257.3 316.2 L257.6 315.9 L258.0 315.6 L258.4 315.5 L260.3 315.7 L261.1 316.1 L261.5 316.5 L261.6 316.8 L261.6 316.9 L261.8 317.1 L261.8 317.3 ZM250.0 312.2 L249.5 312.2 L249.3 312.1 L249.1 311.9 L248.9 311.6 L249.0 311.4 L249.2 311.0 L249.4 310.8 L249.7 311.0 L249.7 310.8 L249.9 311.1 L250.5 311.6 L250.6 311.9 L250.5 312.1 L250.2 312.2 L250.0 312.2 ZM210.6 304.5 L210.9 304.7 L211.0 304.8 L211.2 304.7 L211.4 304.9 L211.5 305.2 L211.5 305.9 L211.4 306.2 L211.2 306.7 L211.0 306.9 L210.8 306.8 L210.5 306.9 L210.3 306.9 L210.0 306.9 L209.8 306.8 L209.7 306.6 L209.7 306.3 L209.7 306.0 L209.8 305.8 L209.7 305.6 L209.9 305.1 L210.0 304.6 L210.2 304.4 L210.5 304.3 L210.7 304.3 L210.6 304.5 ZM211.7 301.1 L212.1 301.2 L212.2 301.7 L211.9 302.1 L211.5 302.2 L211.3 301.5 L211.3 301.4 L211.4 301.2 L211.6 301.1 L211.7 301.1 Z"},
+  {key:"ins_md", x:184, y:368, w:128, h:66, lon0:-17.35, lon1:-16.2, lat0:32.35, lat1:33.15, path:"M261.9 415.9 L260.2 413.1 L259.8 412.6 L259.5 412.0 L259.3 411.4 L259.3 410.7 L260.1 411.5 L261.0 412.8 L261.7 414.4 L261.9 415.9 ZM247.3 404.6 L246.5 406.4 L244.5 407.1 L242.2 407.2 L238.2 406.9 L230.2 403.6 L228.4 402.4 L226.7 401.0 L225.5 399.3 L225.0 398.3 L224.9 397.3 L225.2 396.5 L226.2 395.9 L227.4 394.2 L228.2 393.9 L229.1 394.2 L230.7 395.9 L232.6 396.5 L233.8 397.3 L235.1 397.4 L236.4 397.1 L238.1 396.2 L241.0 395.8 L241.8 396.0 L246.9 399.6 L249.3 399.8 L250.2 400.0 L251.0 400.5 L252.0 400.0 L252.9 400.5 L249.8 401.7 L249.2 402.1 L247.3 404.6 ZM269.0 383.3 L267.9 384.6 L267.2 384.8 L266.2 384.3 L266.2 383.9 L267.1 383.7 L267.4 383.3 L268.0 381.4 L269.0 380.5 L270.1 380.3 L271.2 380.8 L271.5 380.4 L271.5 382.1 L271.6 382.7 L272.2 383.2 L269.7 382.8 L269.0 383.3 ZM284.1 557.2 L284.4 557.3 L284.4 557.4 L284.2 557.4 L284.1 557.2 ZM292.0 550.4 L292.5 550.7 L292.5 551.1 L292.3 551.5 L291.5 551.2 L291.6 550.9 L292.0 550.4 Z"}
+];
+var SVGNS = "http://www.w3.org/2000/svg";
+
+function projMain(lat, lng){
+  return [ MAIN.ox + (lng - MAIN.lon0)/(MAIN.lon1 - MAIN.lon0)*MAIN.w,
+           MAIN.oy + (MAIN.lat1 - lat)/(MAIN.lat1 - MAIN.lat0)*MAIN.h ];
+}
+function projInset(b, lat, lng){
+  var midLat = (b.lat0 + b.lat1)/2, midLon = (b.lon0 + b.lon1)/2;
+  var k = Math.cos(midLat * Math.PI/180);
+  var spanX = (b.lon1 - b.lon0) * k, spanY = (b.lat1 - b.lat0);
+  var pad = 10;
+  var sc = Math.min((b.w - pad*2)/spanX, (b.h - pad*2)/spanY);
+  return [ b.x + b.w/2 + (lng - midLon) * k * sc,
+           b.y + b.h/2 - (lat - midLat) * sc ];
+}
+function frameOf(lat, lng){
+  if(lng < -20) return INSETS[0];
+  if(lng < -14) return INSETS[1];
+  if(lat < 36.5 || lat > 42.3 || lng < -10 || lng > -6) return null;
+  return "main";
+}
+function svgEl(tag, attrs){
+  var n = document.createElementNS(SVGNS, tag);
+  Object.keys(attrs||{}).forEach(function(k){ n.setAttribute(k, attrs[k]); });
+  return n;
+}
+function setMapaLabel(html, nome, sub){
+  var lab = $("#mapa-label");
+  lab.textContent = "";
+  if(nome){
+    var b = document.createElement("b");
+    b.textContent = nome;
+    lab.appendChild(b);
+    if(sub) lab.appendChild(document.createTextNode(" · " + sub));
+  } else {
+    lab.textContent = html;
+  }
+}
+function focusCard(id){
+  var it = items.get(id); if(!it) return;
+  if(closed[it.regiao]){ closed[it.regiao] = false; render(); }
+  setTimeout(function(){
+    var c = $('.card[data-id="' + id + '"]');
+    if(!c) return;
+    c.scrollIntoView({behavior:"smooth", block:"center"});
+    c.classList.add("flash");
+    setTimeout(function(){ c.classList.remove("flash"); }, 2200);
+  }, 80);
+}
+function tI(k){ return t(k); }
+function renderMapa(vis){
+  var svg = $("#mapa-svg");
+  if(!svg) return;
+  svg.textContent = "";
+  svg.appendChild(svgEl("path", {d: PT_PATH, "class": "pt-land"}));
+  INSETS.forEach(function(b){
+    svg.appendChild(svgEl("rect", {x:b.x, y:b.y, width:b.w, height:b.h, rx:8, "class":"inset-box"}));
+    if(b.path) svg.appendChild(svgEl("path", {d: b.path, "class": "pt-land ilha"}));
+    var t = svgEl("text", {x: b.x + 8, y: b.y + 15, "class": "inset-label"});
+    t.textContent = tI(b.key);
+    svg.appendChild(t);
+  });
+  var postos = 0, sem = 0;
+  vis.forEach(function(p){
+    var id = p[0], it = p[1];
+    var c = coordsOf(it);
+    if(!c){ sem++; return; }
+    var f = frameOf(c[0], c[1]);
+    if(!f){ sem++; return; }
+    var xy = (f === "main") ? projMain(c[0], c[1]) : projInset(f, c[0], c[1]);
+    var cls = it.estado === "Já fui" ? "fui" : (it.estado === "Favorito" ? "fav" : "quero");
+    var dot = svgEl("circle", {cx: xy[0].toFixed(2), cy: xy[1].toFixed(2), r: 2.5, "class": "pin " + cls});
+    var tt = svgEl("title", {});
+    tt.textContent = it.nome + (it.localidade ? " — " + it.localidade : "");
+    dot.appendChild(tt);
+    dot.addEventListener("mouseenter", function(){ setMapaLabel("", it.nome, it.localidade || it.regiao); });
+    dot.addEventListener("click", function(){
+      if(arrastou){ arrastou = false; return; }
+      $$("#mapa-svg .pin").forEach(function(o){ o.classList.remove("on"); });
+      dot.classList.add("on");
+      setMapaLabel("", it.nome, it.localidade || it.regiao);
+      focusCard(id);
+    });
+    svg.appendChild(dot);
+    var rot = svgEl("text", {x: xy[0].toFixed(2), y: xy[1].toFixed(2), "class": "pin-label"});
+    rot.textContent = it.nome;
+    rot.setAttribute("data-cx", xy[0].toFixed(2));
+    rot.setAttribute("data-cy", xy[1].toFixed(2));
+    svg.appendChild(rot);
+    postos++;
+  });
+  var cnt = $("#mapa-count");
+  cnt.textContent = postos + (sem ? " · " + sem + " " + t("map_nosite") : "");
+  setMapaLabel(postos ? t("map_hint") : t("map_none"));
+  applyView();
+}
+$("#mapa-toggle").addEventListener("click", function(){
+  var sec = $("#mapa-sec");
+  sec.setAttribute("data-open", sec.getAttribute("data-open") === "true" ? "false" : "true");
+});
+
+
+/* ---------- zoom e deslocação do mapa ---------- */
+var VB0 = {x:0, y:0, w:320, h:450};
+var VIEW = {x:0, y:0, w:320, h:450};
+var MAXZ = 16;
+var arrastou = false;
+
+function clampView(){
+  var minW = VB0.w / MAXZ;
+  VIEW.w = Math.max(minW, Math.min(VB0.w, VIEW.w));
+  VIEW.h = VIEW.w * (VB0.h / VB0.w);
+  VIEW.x = Math.max(VB0.x, Math.min(VB0.x + VB0.w - VIEW.w, VIEW.x));
+  VIEW.y = Math.max(VB0.y, Math.min(VB0.y + VB0.h - VIEW.h, VIEW.y));
+}
+function applyView(){
+  var svg = $("#mapa-svg");
+  if(!svg) return;
+  clampView();
+  svg.setAttribute("viewBox", VIEW.x.toFixed(2)+" "+VIEW.y.toFixed(2)+" "+VIEW.w.toFixed(2)+" "+VIEW.h.toFixed(2));
+  var k = VIEW.w / VB0.w;
+  $$("#mapa-svg .pin").forEach(function(c){ c.setAttribute("r", Math.max(0.05, 2.5*k).toFixed(2)); });
+  $$("#mapa-svg .inset-label").forEach(function(tx){ tx.setAttribute("font-size", (8.5*k).toFixed(2)); });
+  var verRotulos = (k < 0.42);
+  $$("#mapa-svg .pin-label").forEach(function(tx){
+    if(!verRotulos){ tx.style.display = "none"; return; }
+    var cx = parseFloat(tx.getAttribute("data-cx")), cy = parseFloat(tx.getAttribute("data-cy"));
+    tx.style.display = "";
+    tx.setAttribute("font-size", (7.5*k).toFixed(2));
+    tx.setAttribute("stroke-width", (2.4*k).toFixed(2));
+    tx.setAttribute("x", (cx + 4.2*k).toFixed(2));
+    tx.setAttribute("y", (cy + 2.6*k).toFixed(2));
+  });
+  var rb = $("#z-reset"); if(rb) rb.disabled = (VIEW.w >= VB0.w - 0.01);
+}
+function pontoSvg(cx, cy){
+  var svg = $("#mapa-svg"), r = svg.getBoundingClientRect();
+  if(!r.width || !r.height) return {x:VIEW.x, y:VIEW.y};
+  return { x: VIEW.x + (cx - r.left) / r.width * VIEW.w,
+           y: VIEW.y + (cy - r.top) / r.height * VIEW.h };
+}
+function zoomEm(px, py, fator){
+  var minW = VB0.w / MAXZ;
+  var novoW = Math.max(minW, Math.min(VB0.w, VIEW.w * fator));
+  var s = novoW / VIEW.w;
+  VIEW.x = px - (px - VIEW.x) * s;
+  VIEW.y = py - (py - VIEW.y) * s;
+  VIEW.w = novoW;
+  applyView();
+}
+(function ligarMapa(){
+  var svg = $("#mapa-svg");
+  if(!svg) return;
+  var meio = function(){ return {x: VIEW.x + VIEW.w/2, y: VIEW.y + VIEW.h/2}; };
+  $("#z-in").addEventListener("click", function(){ var m = meio(); zoomEm(m.x, m.y, 1/1.7); });
+  $("#z-out").addEventListener("click", function(){ var m = meio(); zoomEm(m.x, m.y, 1.7); });
+  $("#z-reset").addEventListener("click", function(){ VIEW = {x:VB0.x, y:VB0.y, w:VB0.w, h:VB0.h}; applyView(); });
+  svg.addEventListener("wheel", function(e){
+    e.preventDefault();
+    var p = pontoSvg(e.clientX, e.clientY);
+    zoomEm(p.x, p.y, e.deltaY > 0 ? 1.2 : 1/1.2);
+  }, {passive:false});
+  svg.addEventListener("dblclick", function(e){
+    var p = pontoSvg(e.clientX, e.clientY);
+    zoomEm(p.x, p.y, 0.5);
+  });
+
+  var pts = {}, nPts = 0, last = null, d0 = 0, w0 = 0;
+  function lista(){ var a = []; for(var k in pts) a.push(pts[k]); return a; }
+  function distancia(a){ return Math.sqrt(Math.pow(a[0].x-a[1].x,2) + Math.pow(a[0].y-a[1].y,2)); }
+
+  svg.addEventListener("pointerdown", function(e){
+    if(pts[e.pointerId]) return;
+    pts[e.pointerId] = {x:e.clientX, y:e.clientY}; nPts++;
+    try{ svg.setPointerCapture(e.pointerId); }catch(err){}
+    arrastou = false;
+    if(nPts === 1){ last = {x:e.clientX, y:e.clientY}; svg.classList.add("a-arrastar"); }
+    else if(nPts === 2){ d0 = distancia(lista()); w0 = VIEW.w; }
+  });
+  svg.addEventListener("pointermove", function(e){
+    if(!pts[e.pointerId]) return;
+    pts[e.pointerId] = {x:e.clientX, y:e.clientY};
+    var a = lista();
+    if(nPts >= 2 && d0 > 0){
+      var dn = distancia(a);
+      if(dn > 0){
+        var alvo = Math.max(VB0.w/MAXZ, Math.min(VB0.w, w0 * (d0/dn)));
+        var mcx = (a[0].x + a[1].x)/2, mcy = (a[0].y + a[1].y)/2;
+        var pm = pontoSvg(mcx, mcy), s = alvo / VIEW.w;
+        VIEW.x = pm.x - (pm.x - VIEW.x) * s;
+        VIEW.y = pm.y - (pm.y - VIEW.y) * s;
+        VIEW.w = alvo;
+        applyView();
+        arrastou = true;
+      }
+      return;
+    }
+    if(!last) return;
+    var dx = e.clientX - last.x, dy = e.clientY - last.y;
+    if(Math.abs(dx) + Math.abs(dy) < 1) return;
+    if(Math.abs(dx) + Math.abs(dy) > 3) arrastou = true;
+    var r = svg.getBoundingClientRect();
+    VIEW.x -= dx / r.width * VIEW.w;
+    VIEW.y -= dy / r.height * VIEW.h;
+    applyView();
+    last = {x:e.clientX, y:e.clientY};
+  });
+  function soltar(e){
+    if(pts[e.pointerId]){ delete pts[e.pointerId]; nPts = Math.max(0, nPts - 1); }
+    if(nPts < 2) d0 = 0;
+    if(nPts === 0){ last = null; svg.classList.remove("a-arrastar"); }
+    else { var a = lista(); last = {x:a[0].x, y:a[0].y}; }
+  }
+  svg.addEventListener("pointerup", soltar);
+  svg.addEventListener("pointercancel", soltar);
+})();
+
+/* ---------- modais ---------- */
+function openModal(sel){ $(sel).setAttribute("data-open","true"); }
+function closeModal(sel){ $(sel).setAttribute("data-open","false"); }
+$$(".modal").forEach(function(m){
+  m.addEventListener("click", function(e){
+    if(e.target === m) m.setAttribute("data-open","false");
+    if(e.target.hasAttribute && e.target.hasAttribute("data-close")) m.setAttribute("data-open","false");
+  });
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") $$(".modal").forEach(function(m){ m.setAttribute("data-open","false"); });
+});
+
+var toastTimer = null;
+function toast(msg){
+  var t = $("#toast");
+  t.textContent = msg;
+  t.setAttribute("data-show","true");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.setAttribute("data-show","false"); }, 2600);
+}
+
+function fillRegiaoSelects(){
+  [["#f-regiao", SEM], ["#imp-regiao","auto"]].forEach(function(p){
+    var s = $(p[0]);
+    s.textContent = "";
+    if(p[1] === "auto"){
+      var o = document.createElement("option");
+      o.value = "__auto__"; o.textContent = t("auto_regiao");
+      s.appendChild(o);
+    }
+    ORDEM.forEach(function(r){
+      var o = document.createElement("option");
+      o.value = r; o.textContent = tRegiao(r);
+      s.appendChild(o);
+    });
+  });
+}
+
+function openForm(id){
+  editId = id || null;
+  var it = id ? items.get(id) : null;
+  $("#form-title").textContent = id ? t("form_edit") : t("form_new");
+  $("#f-nome").value = it ? it.nome : "";
+  $("#f-local").value = it ? it.localidade : "";
+  $("#f-regiao").value = it ? it.regiao : SEM;
+  $("#f-cozinha").value = it ? it.cozinha : "";
+  $("#f-preco").value = it ? it.preco : "";
+  $("#f-estado").value = it ? it.estado : "Quero ir";
+  $("#f-nota").value = it ? it.nota : "";
+  $("#f-url").value = it ? it.url : "";
+  $("#f-notas").value = it ? it.notas : "";
+  $("#form-del").style.display = id ? "inline-flex" : "none";
+  openModal("#m-form");
+  setTimeout(function(){ $("#f-nome").focus(); }, 60);
+}
+
+$("#f-local").addEventListener("blur", function(){
+  var sel = $("#f-regiao");
+  if(sel.value !== SEM) return;
+  var r = detectRegion($("#f-local").value, $("#f-nome").value);
+  if(r) sel.value = r;
+});
+
+$("#form-save").addEventListener("click", function(){
+  var nome = $("#f-nome").value.trim();
+  if(!nome){ toast(t("t_name_missing")); $("#f-nome").focus(); return; }
+  var base = editId ? items.get(editId) : null;
+  var obj = clean({
+    nome: nome,
+    localidade: $("#f-local").value.trim(),
+    regiao: $("#f-regiao").value,
+    cozinha: $("#f-cozinha").value.trim(),
+    preco: $("#f-preco").value,
+    estado: $("#f-estado").value,
+    nota: $("#f-nota").value,
+    url: $("#f-url").value.trim(),
+    notas: $("#f-notas").value.trim(),
+    criado: base ? base.criado : Date.now()
+  });
+  if(obj.regiao === SEM){
+    var r = detectRegion(obj.localidade, obj.nome, obj.notas);
+    if(r) obj.regiao = r;
+  }
+  persist(editId || uid(), obj);
+  closeModal("#m-form");
+  toast(editId ? t("t_saved") : t("t_added"));
+  editId = null;
+});
+
+$("#form-del").addEventListener("click", function(){
+  if(!editId) return;
+  var id = editId, it = items.get(id);
+  $("#cf-title").textContent = t("del_t");
+  $("#cf-body").textContent = t("del_a") + (it ? it.nome : "") + t("del_b");
+  openModal("#m-confirm");
+  var ok = $("#cf-ok");
+  var clone = ok.cloneNode(true);
+  ok.parentNode.replaceChild(clone, ok);
+  clone.addEventListener("click", function(){
+    remove(id);
+    closeModal("#m-confirm");
+    closeModal("#m-form");
+    editId = null;
+    toast(t("t_deleted"));
+  });
+});
+
+/* ---------- CSV ---------- */
+function parseCSV(text){
+  var rows = [], row = [], cur = "", q = false, i = 0;
+  text = text.replace(/^﻿/, "").replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+  for(i=0;i<text.length;i++){
+    var ch = text[i];
+    if(q){
+      if(ch === '"'){
+        if(text[i+1] === '"'){ cur += '"'; i++; }
+        else q = false;
+      } else cur += ch;
+    } else {
+      if(ch === '"') q = true;
+      else if(ch === ","){ row.push(cur); cur = ""; }
+      else if(ch === "\n"){ row.push(cur); rows.push(row); row = []; cur = ""; }
+      else cur += ch;
+    }
+  }
+  if(cur.length || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(c){ return (c||"").trim() !== ""; }); });
+}
+
+var HEAD_MAP = {
+  nome:"nome", name:"nome", title:"nome", titulo:"nome", restaurante:"nome", lugar:"nome", local:"nome",
+  localidade:"localidade", cidade:"localidade", city:"localidade", address:"localidade", endereco:"localidade", morada:"localidade",
+  regiao:"regiao", region:"regiao", zona:"regiao",
+  cozinha:"cozinha", cuisine:"cozinha", tipo:"cozinha", categoria:"cozinha",
+  preco:"preco", price:"preco",
+  estado:"estado", status:"estado", lista:"estado", list:"estado",
+  nota:"nota", rating:"nota", classificacao:"nota", estrelas:"nota",
+  notas:"notas", note:"notas", notes:"notas", comment:"notas", comentario:"notas", tag:"notas", obs:"notas",
+  url:"url", link:"url", maps:"url", "google maps url":"url", mapa:"url"
+};
+
+function importRows(rows, regiaoEscolhida, estadoEscolhido){
+  if(!rows.length) return 0;
+  var head = rows[0].map(function(h){ return norm(h); });
+  var known = head.filter(function(h){ return HEAD_MAP[h]; }).length;
+  var cols = {}, start = 0;
+  if(known >= 1 && known >= Math.min(2, head.length)){
+    head.forEach(function(h,i){ if(HEAD_MAP[h] && cols[HEAD_MAP[h]] === undefined) cols[HEAD_MAP[h]] = i; });
+    start = 1;
+  } else {
+    cols = { nome:0, notas:1, url:2 };
+  }
+  var added = 0, chain = Promise.resolve();
+  for(var r = start; r < rows.length; r++){
+    (function(cells){
+      function g(k){ return cols[k] === undefined ? "" : (cells[cols[k]] || "").trim(); }
+      var nome = g("nome");
+      if(!nome) return;
+      var url = g("url");
+      var notas = g("notas");
+      var localidade = g("localidade");
+      var regiao = g("regiao");
+      if(ORDEM.indexOf(regiao) < 0) regiao = "";
+      if(!localidade){
+        var l = detectLocality(nome, notas);
+        if(l) localidade = l;
+      }
+      if(!regiao){
+        if(regiaoEscolhida && regiaoEscolhida !== "__auto__") regiao = regiaoEscolhida;
+        else regiao = detectRegion(localidade, nome, notas) || SEM;
+      }
+      var estado = g("estado");
+      if(["Quero ir","Já fui","Favorito"].indexOf(estado) < 0){
+        var ne = norm(estado);
+        if(ne.indexOf("favorit") >= 0) estado = "Favorito";
+        else if(ne.indexOf("visit") >= 0 || ne.indexOf("fui") >= 0) estado = "Já fui";
+        else estado = estadoEscolhido || "Quero ir";
+      }
+      var obj = clean({
+        nome: nome, localidade: localidade, regiao: regiao,
+        cozinha: g("cozinha"), preco: g("preco"), estado: estado,
+        nota: g("nota"), notas: notas, url: url
+      });
+      /* evitar duplicados pelo nome + localidade */
+      var dup = false;
+      items.forEach(function(v){
+        if(norm(v.nome) === norm(obj.nome) && norm(v.localidade) === norm(obj.localidade)) dup = true;
+      });
+      if(dup) return;
+      var id = uid();
+      items.set(id, obj);
+      added++;
+      if(mode === "db" && db){
+        chain = chain.then(function(){ return db.collection("restaurantes").doc(id).set(obj); })
+          .catch(function(){});
+      }
+    })(rows[r]);
+  }
+  if(mode !== "db") saveLocal();
+  render();
+  return added;
+}
+
+function csvCell(v){
+  v = (v == null ? "" : String(v));
+  return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
+}
+function exportCSV(){
+  var head = ["nome","localidade","regiao","cozinha","preco","estado","nota","notas","url"];
+  var lines = [head.join(",")];
+  var arr = [];
+  items.forEach(function(v){ arr.push(v); });
+  arr.sort(function(a,b){
+    var ra = ORDEM.indexOf(a.regiao) - ORDEM.indexOf(b.regiao);
+    if(ra) return ra;
+    return (a.localidade||"").localeCompare(b.localidade||"","pt") || (a.nome||"").localeCompare(b.nome||"","pt");
+  });
+  arr.forEach(function(v){
+    lines.push(head.map(function(h){ return csvCell(h === "url" ? mapsHref(v) : v[h]); }).join(","));
+  });
+  return lines.join("\n");
+}
+
+$("#imp-file").addEventListener("change", function(){
+  var f = $("#imp-file").files && $("#imp-file").files[0];
+  if(!f) return;
+  var fr = new FileReader();
+  fr.onload = function(){ $("#imp-text").value = String(fr.result || ""); toast(t("t_fileloaded")); };
+  fr.onerror = function(){ toast(t("t_fileerr")); };
+  fr.readAsText(f);
+});
+
+$("#imp-go").addEventListener("click", function(){
+  var txt = $("#imp-text").value.trim();
+  if(!txt){ toast(t("t_needcsv")); return; }
+  var rows = parseCSV(txt);
+  var n = importRows(rows, $("#imp-regiao").value, $("#imp-estado").value);
+  closeModal("#m-import");
+  $("#imp-text").value = ""; $("#imp-file").value = "";
+  toast(n ? (t("t_imported_a") + n + t("t_imported_b")) : t("t_nothingnew"));
+});
+
+/* ---------- barra / ações ---------- */
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("[data-act]") : null;
+  if(!t) return;
+  var act = t.getAttribute("data-act");
+  if(act === "add") openForm(null);
+  if(act === "import") openModal("#m-import");
+  if(act === "export"){
+    var csv = exportCSV();
+    if(!csv.trim() || items.size === 0){ toast(t("t_emptylist")); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(csv).then(function(){ toast(t("t_csvcopied")); })
+        .catch(function(){ $("#copy-tx").value = csv; openModal("#m-copy"); });
+    } else { $("#copy-tx").value = csv; openModal("#m-copy"); }
+  }
+});
+
+$("#q").addEventListener("input", function(){ query = norm($("#q").value); render(); });
+$("#chips").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".chip") : null;
+  if(!b) return;
+  filtro = b.getAttribute("data-f");
+  $$("#chips .chip").forEach(function(c){ c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+  render();
+});
+
+/* ---------- arranque ---------- */
+var lastStatus = ["", "s_connecting"];
+function setStatus(kind, text){
+  var d = $("#status").querySelector(".dotind");
+  d.className = "dotind" + (kind ? " " + kind : "");
+  $("#status-tx").textContent = text;
+}
+function setStatusKey(kind, key){
+  lastStatus = [kind, key];
+  setStatus(kind, t(key));
+}
+
+mode = "loading";
+setStatusKey("", "s_connecting");
+applyI18n();
+
+$$(".lang").forEach(function(b){
+  b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
+
+/* versão pública: a lista vem de dados.json, ao lado desta página */
+mode = "local";
+setReadOnly(true);
+fetch("dados.json", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(arr){
+  items = new Map();
+  (arr||[]).forEach(function(o, k){ items.set("s" + (k+1), clean(o)); });
+  setStatusKey("ok", "s_snapshot");
+  render();
+}).catch(function(){
+  setStatusKey("warn", "s_local");
+  render();
+});
+
+})();
+</script>
+<script>
+// Regista o service worker: e o que faz a lista abrir sem rede.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function (e) {
+      console.warn("service worker nao registado:", e && e.message);
+    });
+  });
+}
+</script>
+</body>
+</html>
